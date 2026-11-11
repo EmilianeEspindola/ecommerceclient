@@ -1,11 +1,11 @@
-import './App.css'
-import { HomePage } from './pages/home'
+import "./App.css";
+import { LoginPage } from "./pages/login";
 
 function App() {
   return (
     <>
-      <HomePage />
+      <LoginPage />
     </>
-  )
+  );
 }
-export default App
+export default App;
