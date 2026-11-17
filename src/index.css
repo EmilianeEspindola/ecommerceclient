@@ -1,13 +1,119 @@
+
 :root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;  
+    font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+    line-height: 1.5;
+    font-weight: 400;
+
+    --app-bg: #F8F5FC;
+    --app-surface: #FFFFFF;
+    --app-primary: #8265A5;
+    --app-primary-hover: #70548F;
+    --app-text: #51415F;
+    --app-border: #E9DDF5;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
 }
 
 body {
-  margin: 0;
-  display: flex;
-  place-items: center;
-  min-width: 320px;
-  min-height: 100vh;
+    background-color: var(--app-bg);
+    color: var(--app-text);
+}
+
+/* Fundo principal */
+.surface-ground {
+    background-color: var(--app-bg) !important;
+}
+
+/* Cabeçalho e cards */
+.surface-card,
+.p-card {
+    background-color: var(--app-surface);
+}
+
+/* Botões principais */
+.p-button:not(.p-button-outlined):not(.p-button-text):not(.p-button-danger) {
+    background-color: var(--app-primary);
+    border-color: var(--app-primary);
+}
+
+.p-button:not(.p-button-outlined):not(.p-button-text):not(.p-button-danger):hover {
+    background-color: var(--app-primary-hover);
+    border-color: var(--app-primary-hover);
+}
+
+/* Campos de texto */
+.p-inputtext:enabled:focus {
+    border-color: var(--app-primary);
+    box-shadow: 0 0 0 1px var(--app-primary);
+}
+
+/* Links */
+a {
+    color: var(--app-primary);
+}
+
+/* Botões de categorias */
+
+.category-button.p-button-outlined {
+    color: #8265A5;
+    border-color: #C9B5DD;
+    background-color: transparent;
+}
+
+.category-button.p-button-outlined:hover {
+    color: #70548F;
+    border-color: #A98BC6;
+    background-color: #F0E8F7;
+}
+
+.category-button:not(.p-button-outlined) {
+    background-color: #8265A5;
+    border-color: #8265A5;
+    color: #FFFFFF;
+}
+
+/* Botões com contorno */
+
+.p-button.p-button-outlined {
+    color: #8265A5;
+    border-color: #C9B5DD;
+    background-color: transparent;
+}
+
+.p-button.p-button-outlined:hover {
+    color: #70548F;
+    border-color: #A98BC6;
+    background-color: #F0E8F7;
+}
+
+.p-button.p-button-outlined:focus {
+    box-shadow: 0 0 0 2px #E9DDF5;
+}
+
+/* Contador de produtos do carrinho */
+.p-button .p-badge {
+    background-color: #E9DDF5;
+    color: #51415F;
+    font-weight: 600;
+}
+
+/* Botão de remover produto */
+.cart-remove-button.p-button {
+    color: #8265A5;
+    background-color: transparent;
+}
+
+.cart-remove-button.p-button:hover {
+    color: #70548F;
+    background-color: #F0E8F7;
 }
