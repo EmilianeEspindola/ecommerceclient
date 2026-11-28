@@ -1,34 +1,30 @@
 export interface IUserRegister {
-    displayName: string;
-    username: string;
+    name: string;
+    email: string;
     password: string;
 }
 
-export interface IResponse {
+export interface IResponse<T = object> {
     status?: number;
     success?: boolean;
     message?: string;
-    data?: object
+    data?: T;
 }
 
 export interface IUserLogin {
-    username: string;
+    email: string;
     password: string;
 }
 
-export interface Authorities {
-  authority: string;
-}
-
 export interface AuthenticatedUser {
-  displayName: string;
-  username: string;
-  authorities: Authorities[];
+    id: number;
+    name: string;
+    email: string;
 }
 
 export interface AuthenticationResponse {
-  token: string;
-  user: AuthenticatedUser;
+    token: string;
+    user: AuthenticatedUser;
 }
 
 export interface ICategory {

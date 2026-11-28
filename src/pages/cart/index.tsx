@@ -1,12 +1,15 @@
-
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "primereact/button";
 import { Card } from "primereact/card";
 import { InputNumber } from "primereact/inputnumber";
+import { InputMask } from "primereact/inputmask";
 import { Divider } from "primereact/divider";
+import { Message } from "primereact/message";
 
 import { Header } from "@/components/Header";
 import { useCart } from "@/context/CartContext";
+import FreightService from "@/services/freight-service";
 
 export function CartPage() {
 
@@ -15,14 +18,60 @@ export function CartPage() {
         removeFromCart,
         updateQuantity,
         clearCart,
+        zipCode,
+        freight,
+        setZipCode,
+        setFreight,
+        cartSubtotal,
         cartTotal
     } = useCart();
 
+    const [loadingFreight, setLoadingFreight] = useState(false);
+    const [freightError, setFreightError] = useState("");
+
+    // Formata os valores monetários
     const formatPrice = (price: number) => {
         return Number(price).toLocaleString("pt-BR", {
             style: "currency",
             currency: "BRL"
         });
+    };
+
+    // Consulta o valor do frete no servidor
+    const calculateFreight = async () => {
+
+        setFreightError("");
+        setFreight(null);
+
+        // Valida se o CEP possui oito dígitos
+        if (zipCode.replace(/\D/g, "").length !== 8) {
+            setFreightError("Informe um CEP válido.");
+            return;
+        }
+
+        setLoadingFreight(true);
+
+        try {
+            const value = await FreightService.calculate(zipCode);
+            setFreight(value);
+
+        } catch (error: unknown) {
+
+            const status = (
+                error as { response?: { status?: number } }
+            )?.response?.status;
+
+            if (status === 400) {
+                setFreightError("CEP inválido.");
+            } else if (status === 404) {
+                setFreightError("CEP não encontrado.");
+            } else {
+                setFreightError("Não foi possível calcular o frete.");
+            }
+
+        } finally {
+            setLoadingFreight(false);
+        }
     };
 
     return (
@@ -127,7 +176,10 @@ export function CartPage() {
                                                         max={999}
                                                         decrementButtonIcon="pi pi-minus"
                                                         incrementButtonIcon="pi pi-plus"
-                                                        inputStyle={{ width: "55px", textAlign: "center" }}
+                                                        inputStyle={{
+                                                            width: "55px",
+                                                            textAlign: "center"
+                                                        }}
                                                     />
 
                                                     <Button
@@ -136,6 +188,7 @@ export function CartPage() {
                                                         text
                                                         rounded
                                                         aria-label={`Remover ${item.product.name}`}
+                                                        disabled={loadingFreight}
                                                         onClick={() => removeFromCart(item.product.id)}
                                                     />
 
@@ -158,7 +211,11 @@ export function CartPage() {
                                     icon="pi pi-trash"
                                     severity="danger"
                                     outlined
-                                    onClick={clearCart}
+                                    disabled={loadingFreight}
+                                    onClick={() => {
+                                        clearCart();
+                                        setFreightError("");
+                                    }}
                                 />
 
                             </div>
@@ -168,21 +225,86 @@ export function CartPage() {
 
                                 <Card title="Resumo do pedido">
 
+                                    {/* Subtotal dos produtos */}
                                     <div className="flex justify-content-between">
                                         <span>Subtotal</span>
-                                        <strong>{formatPrice(cartTotal)}</strong>
+                                        <strong>{formatPrice(cartSubtotal)}</strong>
                                     </div>
 
                                     <Divider />
 
+                                    {/* Cálculo do frete */}
+                                    <div className="flex flex-column gap-2">
+
+                                        <label
+                                            htmlFor="zipCode"
+                                            className="font-medium"
+                                        >
+                                            Calcular frete
+                                        </label>
+
+                                        <div className="flex gap-2">
+
+                                            <InputMask
+                                                id="zipCode"
+                                                mask="99999-999"
+                                                placeholder="00000-000"
+                                                value={zipCode}
+                                                disabled={loadingFreight}
+                                                onChange={(e) => {
+                                                    setZipCode(e.value ?? "");
+                                                    setFreightError("");
+                                                }}
+                                                className="w-full"
+                                                style={{ minWidth: 0 }}
+                                            />
+
+                                            <Button
+                                                label="Calcular"
+                                                outlined
+                                                loading={loadingFreight}
+                                                disabled={loadingFreight}
+                                                onClick={calculateFreight}
+                                            />
+
+                                        </div>
+
+                                        {freightError && (
+                                            <Message
+                                                severity="error"
+                                                text={freightError}
+                                                className="w-full"
+                                            />
+                                        )}
+
+                                    </div>
+
+                                    {/* Valor do frete */}
+                                    <div className="flex justify-content-between mt-4">
+
+                                        <span>Frete</span>
+
+                                        <strong>
+                                            {freight !== null
+                                                ? formatPrice(freight)
+                                                : "A calcular"}
+                                        </strong>
+
+                                    </div>
+
+                                    <Divider />
+
+                                    {/* Valor total da compra */}
                                     <div className="flex justify-content-between text-xl font-bold">
                                         <span>Total</span>
                                         <span>{formatPrice(cartTotal)}</span>
                                     </div>
 
-                                    <p className="text-600 text-sm">
-                                        Frete e outras condições serão definidos na finalização.
-                                    </p>
+                                    {freight === null && (
+                                        <p className="text-600 text-sm">
+                                            Informe seu CEP para calcular o valor da entrega.
+                                        </p>
+                                    )}
 
                                     <Button
                                         label="Finalizar compra"

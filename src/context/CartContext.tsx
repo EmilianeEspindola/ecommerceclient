@@ -1,4 +1,3 @@
-
 import {
     createContext,
     useContext,
@@ -20,7 +19,14 @@ interface CartContextType {
     removeFromCart: (productId: number) => void;
     updateQuantity: (productId: number, quantity: number) => void;
     clearCart: () => void;
+
+    zipCode: string;
+    freight: number | null;
+    setZipCode: (zipCode: string) => void;
+    setFreight: (freight: number | null) => void;
+
     cartCount: number;
+    cartSubtotal: number;
     cartTotal: number;
 }
 
@@ -39,10 +45,26 @@ export function CartProvider({ children }: { children: ReactNode }) {
         }
     });
 
+    // CEP informado e valor do frete
+    const [zipCode, setZipCodeValue] = useState("");
+    const [freight, setFreight] = useState<number | null>(null);
+
     // Salva o carrinho sempre que os itens forem alterados
     useEffect(() => {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+
+        // Limpa o CEP e o frete quando o carrinho fica vazio
+        if (items.length === 0) {
+            setZipCodeValue("");
+            setFreight(null);
+        }
     }, [items]);
+
+    // Atualiza o CEP e invalida o frete anterior
+    const setZipCode = (value: string) => {
+        setZipCodeValue(value);
+        setFreight(null);
+    };
 
     // Adiciona um produto ou aumenta sua quantidade
     const addToCart = (product: IProduct) => {
@@ -90,6 +112,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
     // Esvazia o carrinho
     const clearCart = () => {
         setItems([]);
+        setZipCodeValue("");
+        setFreight(null);
     };
 
     // Quantidade total de unidades
@@ -98,12 +122,15 @@ export function CartProvider({ children }: { children: ReactNode }) {
         0
     );
 
-    // Valor total dos produtos
-    const cartTotal = items.reduce(
+    // Valor dos produtos sem considerar o frete
+    const cartSubtotal = items.reduce(
         (total, item) =>
             total + Number(item.product.price) * item.quantity,
         0
     );
+
+    // Valor total da compra, incluindo o frete
+    const cartTotal = cartSubtotal + (freight ?? 0);
 
     return (
         <CartContext.Provider
@@ -113,7 +140,12 @@ export function CartProvider({ children }: { children: ReactNode }) {
                 removeFromCart,
                 updateQuantity,
                 clearCart,
+                zipCode,
+                freight,
+                setZipCode,
+                setFreight,
                 cartCount,
+                cartSubtotal,
                 cartTotal
             }}
         >
