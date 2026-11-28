@@ -2,6 +2,8 @@ import {
     createContext,
     useContext,
     useState,
+    useEffect,
+    useCallback,
     type ReactNode
 } from "react";
 
@@ -71,14 +73,26 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     };
 
     // Encerra a autenticação do usuário
-    const logout = () => {
+    const logout = useCallback(() => {
 
         localStorage.removeItem(TOKEN_KEY);
         localStorage.removeItem(USER_KEY);
 
         setToken(null);
         setUser(null);
-    };
+
+    }, []);
+
+    // Encerra a sessão quando o servidor retorna erro de autenticação
+    useEffect(() => {
+
+        window.addEventListener("unauthorized", logout);
+
+        return () => {
+            window.removeEventListener("unauthorized", logout);
+        };
+
+    }, [logout]);
 
     // Verifica se existem usuário e token armazenados
     const isAuthenticated = token !== null && user !== null;

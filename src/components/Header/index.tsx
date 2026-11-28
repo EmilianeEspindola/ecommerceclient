@@ -48,11 +48,18 @@ export function Header() {
 
             <div className="flex align-items-center justify-content-between flex-wrap gap-3 p-3">
 
+                {/* Identidade da loja */}
                 <Link
                     to="/"
-                    className="text-2xl font-bold no-underline text-900"
+                    className="flex flex-column no-underline"
                 >
-                    Minha Loja
+                    <span className="text-3xl font-semibold text-primary">
+                        Aura Hair
+                    </span>
+
+                    <span className="text-xs text-600">
+                        COSMÉTICOS CAPILARES
+                    </span>
                 </Link>
 
                 <div className="flex align-items-center gap-2">

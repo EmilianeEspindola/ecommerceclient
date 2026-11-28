@@ -29,9 +29,18 @@ export const LoginPage = () => {
     const toast = useRef<Toast>(null);
 
     // Define para onde o usuário irá após o login
-    const redirectTo = location.state?.from === "/checkout"
-        ? "/checkout"
-        : "/";
+    const from = location.state?.from;
+
+    const redirectTo =
+        typeof from === "string" &&
+        (
+            from === "/checkout" ||
+            from === "/addresses" ||
+            from === "/orders" ||
+            /^\/orders\/\d+$/.test(from)
+        )
+            ? from
+            : "/";
 
     const onSubmit = async (userLogin: IUserLogin) => {
 

@@ -306,12 +306,13 @@ export function CartPage() {
                                         </p>
                                     )}
 
-                                    <Button
-                                        label="Finalizar compra"
-                                        icon="pi pi-check"
-                                        className="w-full mt-3"
-                                        disabled
-                                    />
+                                    <Link to="/checkout" className="no-underline">
+                                        <Button
+                                            label="Finalizar compra"
+                                            icon="pi pi-check"
+                                            className="w-full mt-3"
+                                        />
+                                    </Link>
 
                                 </Card>
 

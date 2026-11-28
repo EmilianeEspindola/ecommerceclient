@@ -15,3 +15,25 @@ api.interceptors.request.use((config) => {
 
     return config;
 });
+
+// Trata respostas de autenticação inválida
+api.interceptors.response.use(
+
+    (response) => response,
+
+    (error) => {
+
+        const token = localStorage.getItem("ecommerce-token");
+
+        if (
+            error.response?.status === 401 &&
+            token &&
+            error.config?.headers?.Authorization === `Bearer ${token}` &&
+            error.config?.url !== "/login"
+        ) {
+            window.dispatchEvent(new Event("unauthorized"));
+        }
+
+        return Promise.reject(error);
+    }
+);

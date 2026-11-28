@@ -15,7 +15,7 @@ export interface CartItem {
 
 interface CartContextType {
     items: CartItem[];
-    addToCart: (product: IProduct) => void;
+    addToCart: (product: IProduct, quantity?: number) => void;
     removeFromCart: (productId: number) => void;
     updateQuantity: (productId: number, quantity: number) => void;
     clearCart: () => void;
@@ -67,21 +67,28 @@ export function CartProvider({ children }: { children: ReactNode }) {
     };
 
     // Adiciona um produto ou aumenta sua quantidade
-    const addToCart = (product: IProduct) => {
+    const addToCart = (product: IProduct, quantity: number = 1) => {
         setItems((currentItems) => {
             const existingItem = currentItems.find(
                 (item) => item.product.id === product.id
             );
-
             if (existingItem) {
                 return currentItems.map((item) =>
                     item.product.id === product.id
-                        ? { ...item, quantity: item.quantity + 1 }
+                        ? {
+                            ...item,
+                            quantity: item.quantity + quantity
+                        }
                         : item
                 );
             }
-
-            return [...currentItems, { product, quantity: 1 }];
+            return [
+                ...currentItems,
+                {
+                    product,
+                    quantity
+                }
+            ];
         });
     };
 

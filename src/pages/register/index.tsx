@@ -30,9 +30,18 @@ export const RegisterPage = () => {
 
     const { signup } = AuthService;
 
-    const redirectTo = location.state?.from === "/checkout"
-        ? "/checkout"
-        : "/";
+    const from = location.state?.from;
+
+    const redirectTo =
+        typeof from === "string" &&
+        (
+            from === "/checkout" ||
+            from === "/addresses" ||
+            from === "/orders" ||
+            /^\/orders\/\d+$/.test(from)
+        )
+            ? from
+            : "/";
 
     const onSubmit = async (data: IUserRegister) => {
 
