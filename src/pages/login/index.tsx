@@ -45,6 +45,7 @@ export const LoginPage = () => {
     const onSubmit = async (userLogin: IUserLogin) => {
 
         try {
+
             const response = await login(userLogin);
 
             if (response.success && response.data) {
@@ -80,15 +81,39 @@ export const LoginPage = () => {
     };
 
     return (
-        <div className="flex justify-content-center align-items-center min-h-screen p-4 surface-ground">
+        <main className="flex flex-grow-1 justify-content-center align-items-center surface-ground p-3 md:p-5">
 
             <Toast ref={toast} />
 
             <Card
-                title="Entrar na minha conta"
-                className="w-full shadow-2"
-                style={{ maxWidth: "420px" }}
+                className="w-full shadow-2 border-round-xl"
+                style={{ maxWidth: "440px" }}
             >
+
+                {/* Identidade visual */}
+                <div className="text-center mb-4">
+
+                    <Link to="/" className="no-underline">
+                        <img
+                            src="/logoAura.png"
+                            alt="Aura Hair - Cosméticos Capilares"
+                            style={{
+                                width: "220px",
+                                maxWidth: "100%",
+                                height: "auto"
+                            }}
+                        />
+                    </Link>
+
+                    <h1 className="text-2xl font-semibold mt-3 mb-2">
+                        Entrar na minha conta
+                    </h1>
+
+                    <p className="text-600 text-sm line-height-3 m-0">
+                        Acesse sua conta para continuar suas compras.
+                    </p>
+
+                </div>
 
                 <form
                     onSubmit={handleSubmit(onSubmit)}
@@ -98,7 +123,10 @@ export const LoginPage = () => {
                     {/* E-mail */}
                     <div>
 
-                        <label htmlFor="email" className="block mb-2">
+                        <label
+                            htmlFor="email"
+                            className="block font-medium text-sm mb-2"
+                        >
                             E-mail
                         </label>
 
@@ -117,7 +145,8 @@ export const LoginPage = () => {
                                     id="email"
                                     {...field}
                                     type="email"
-                                    placeholder="seu@email.com"
+                                    autoComplete="email"
+                                    placeholder="Informe seu e-mail"
                                     className={
                                         errors.email
                                             ? "p-invalid w-full"
@@ -128,7 +157,7 @@ export const LoginPage = () => {
                         />
 
                         {errors.email && (
-                            <small className="p-error">
+                            <small className="p-error block mt-1">
                                 {errors.email.message}
                             </small>
                         )}
@@ -138,7 +167,10 @@ export const LoginPage = () => {
                     {/* Senha */}
                     <div>
 
-                        <label htmlFor="password" className="block mb-2">
+                        <label
+                            htmlFor="password"
+                            className="block font-medium text-sm mb-2"
+                        >
                             Senha
                         </label>
 
@@ -150,22 +182,23 @@ export const LoginPage = () => {
                             }}
                             render={({ field }) => (
                                 <Password
-                                    id="password"
+                                    inputId="password"
                                     {...field}
                                     toggleMask
                                     feedback={false}
+                                    autoComplete="current-password"
+                                    placeholder="Informe sua senha"
                                     className={
                                         errors.password
-                                            ? "p-invalid w-full"
-                                            : "w-full"
+                                            ? "p-invalid password-full"
+                                            : "password-full"
                                     }
-                                    inputClassName="w-full"
                                 />
                             )}
                         />
 
                         {errors.password && (
-                            <small className="p-error">
+                            <small className="p-error block mt-1">
                                 {errors.password.message}
                             </small>
                         )}
@@ -176,31 +209,40 @@ export const LoginPage = () => {
                         type="submit"
                         label="Entrar"
                         icon="pi pi-sign-in"
-                        className="w-full"
+                        className="w-full mt-2"
                         loading={isSubmitting}
                         disabled={isSubmitting}
                     />
 
                 </form>
 
+                {/* Cadastro */}
                 <div className="text-center mt-4">
 
-                    <small>
-                        Não tem uma conta?{" "}
+                    <span className="text-600 text-sm">
+                        Ainda não tem uma conta?{" "}
+
                         <Link
                             to="/register"
                             state={{ from: redirectTo }}
-                            className="text-primary"
+                            className="font-semibold no-underline hover:underline"
+                            style={{ color: "#8064A2" }}
                         >
                             Criar conta
                         </Link>
-                    </small>
+
+                    </span>
 
                 </div>
 
+                {/* Retorno à loja */}
                 <div className="text-center mt-4">
 
-                    <Link to="/" className="no-underline text-600">
+                    <Link
+                        to="/"
+                        className="no-underline text-sm"
+                        style={{ color: "#8064A2" }}
+                    >
                         <i className="pi pi-arrow-left mr-2" />
                         Voltar à loja
                     </Link>
@@ -209,6 +251,6 @@ export const LoginPage = () => {
 
             </Card>
 
-        </div>
+        </main>
     );
 };

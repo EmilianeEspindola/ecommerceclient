@@ -145,17 +145,27 @@ export function AddressPage() {
 
             <ConfirmDialog />
 
-            <main className="surface-ground min-h-screen p-4">
+            <main className="surface-ground p-3 md:p-4">
 
                 <div
                     className="mx-auto"
-                    style={{ maxWidth: "1100px" }}
+                    style={{ maxWidth: "1200px" }}
                 >
 
                     {/* Cabeçalho da página */}
                     <div className="flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
 
-                        <h1>Meus endereços</h1>
+                        <div>
+
+                            <h1 className="text-3xl font-semibold mt-2 mb-2">
+                                Meus endereços
+                            </h1>
+
+                            <p className="text-600 text-sm m-0">
+                                Gerencie seus endereços de entrega.
+                            </p>
+
+                        </div>
 
                         <Button
                             label="Novo endereço"
@@ -173,21 +183,27 @@ export function AddressPage() {
 
                     ) : addresses.length === 0 ? (
 
-                        <Card className="text-center">
+                        <Card className="text-center border-round-xl">
 
-                            <i className="pi pi-map-marker text-5xl text-400 mb-3" />
+                            <div className="py-5">
 
-                            <h2>Nenhum endereço cadastrado</h2>
+                                <i className="pi pi-map-marker text-5xl text-primary mb-3" />
 
-                            <p className="text-600">
-                                Cadastre um endereço para receber suas compras.
-                            </p>
+                                <h2 className="text-2xl font-semibold">
+                                    Nenhum endereço cadastrado
+                                </h2>
 
-                            <Button
-                                label="Cadastrar endereço"
-                                icon="pi pi-plus"
-                                onClick={openNewAddress}
-                            />
+                                <p className="text-600">
+                                    Cadastre um endereço para receber suas compras.
+                                </p>
+
+                                <Button
+                                    label="Cadastrar endereço"
+                                    icon="pi pi-plus"
+                                    onClick={openNewAddress}
+                                />
+
+                            </div>
 
                         </Card>
 
@@ -203,52 +219,89 @@ export function AddressPage() {
                                     className="col-12 md:col-6"
                                 >
 
-                                    <Card className="h-full">
+                                    <Card
+                                        className="h-full border-round-xl flex flex-column"
+                                        pt={{
+                                            body: {
+                                                className: "flex flex-column flex-grow-1 p-4"
+                                            },
+                                            content: {
+                                                className: "flex flex-column flex-grow-1 p-0"
+                                            }
+                                        }}
+                                    >
 
-                                        <div className="flex align-items-center gap-2 mb-3">
+                                        {/* Informações do endereço */}
+                                        <div className="flex align-items-start gap-3 mb-4">
 
-                                            <i className="pi pi-map-marker text-primary text-xl" />
+                                            <div
+                                                className="border-circle flex align-items-center justify-content-center flex-shrink-0"
+                                                style={{
+                                                    width: "44px",
+                                                    height: "44px",
+                                                    backgroundColor: "#F0E8F7",
+                                                    color: "var(--app-primary)"
+                                                }}
+                                            >
+                                                <i className="pi pi-map-marker text-xl" />
+                                            </div>
 
-                                            <h3 className="m-0">
-                                                {address.street}, {address.number}
-                                            </h3>
+                                            <div className="flex-1" style={{ minWidth: 0 }}>
+
+                                                <h3
+                                                    className="text-lg font-semibold mt-2 mb-3"
+                                                    style={{ overflowWrap: "anywhere" }}
+                                                >
+                                                    {address.street}, {address.number}
+                                                </h3>
+
+                                                <div className="text-600 text-sm line-height-3">
+
+                                                    {address.complement && (
+                                                        <p className="my-2">
+                                                            {address.complement}
+                                                        </p>
+                                                    )}
+
+                                                    <p className="my-2">
+                                                        {address.neighborhood}
+                                                    </p>
+
+                                                    <p className="my-2">
+                                                        {address.city} - {address.state}
+                                                    </p>
+
+                                                    <p className="my-2">
+                                                        CEP: {address.zipCode}
+                                                    </p>
+
+                                                </div>
+
+                                            </div>
 
                                         </div>
 
-                                        {address.complement && (
-                                            <p className="text-600">
-                                                {address.complement}
-                                            </p>
-                                        )}
-
-                                        <p className="text-600">
-                                            {address.neighborhood}
-                                        </p>
-
-                                        <p className="text-600">
-                                            {address.city} - {address.state}
-                                        </p>
-
-                                        <p className="text-600">
-                                            CEP: {address.zipCode}
-                                        </p>
-
-                                        <div className="flex justify-content-end gap-2 mt-4">
+                                        {/* Ações do endereço */}
+                                        <div
+                                            className="flex justify-content-end flex-wrap gap-2 mt-auto pt-3"
+                                            style={{
+                                                borderTop: "1px solid var(--app-border)"
+                                            }}
+                                        >
 
                                             <Button
                                                 label="Editar"
                                                 icon="pi pi-pencil"
-                                                outlined
-                                                onClick={() =>
-                                                    openEditAddress(address)
-                                                }
+                                                size="small"
+                                                onClick={() => openEditAddress(address)}
                                             />
 
                                             <Button
                                                 label="Excluir"
                                                 icon="pi pi-trash"
-                                                className="cart-remove-button"
+                                                className="address-remove-button"
                                                 outlined
+                                                size="small"
                                                 onClick={() => {
                                                     if (address.id !== undefined) {
                                                         confirmRemove(address.id);

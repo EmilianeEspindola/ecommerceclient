@@ -147,6 +147,13 @@ export function CheckoutPage() {
         DEBIT_CARD: "Cartão de débito"
     };
 
+    // Define os ícones dos métodos de pagamento
+    const paymentIcons: Record<PaymentMethod, string> = {
+        PIX: "pi pi-qrcode",
+        CREDIT_CARD: "pi pi-credit-card",
+        DEBIT_CARD: "pi pi-credit-card"
+    };
+
     // Calcula o total conforme o endereço selecionado
     const total = cartSubtotal + (freight ?? 0);
 
@@ -203,77 +210,88 @@ export function CheckoutPage() {
     return (
         <>
             <Header />
-
             <Toast ref={toast} />
-
-            <main className="surface-ground min-h-screen p-4">
-
+            <main className="surface-ground p-3 md:p-4">
                 <div
                     className="mx-auto"
-                    style={{ maxWidth: "1100px" }}
+                    style={{ maxWidth: "1200px" }}
                 >
-
                     {/* Confirmação do pedido */}
                     {completedOrder ? (
-
-                        <Card className="text-center">
-
-                            <i className="pi pi-check-circle text-6xl text-primary mb-3" />
-
-                            <h1>Pedido realizado com sucesso!</h1>
-
-                            <p className="text-600">
-                                Seu pedido nº {completedOrder.id} foi registrado.
-                            </p>
-
-                            <h2>
-                                {formatPrice(completedOrder.total)}
-                            </h2>
-
-                            <div className="flex justify-content-center flex-wrap gap-3 mt-4">
-
-                                <Link to="/orders" className="no-underline">
-                                    <Button
-                                        label="Meus pedidos"
-                                        icon="pi pi-list"
-                                    />
-                                </Link>
-
-                                <Link to="/" className="no-underline">
-                                    <Button
-                                        label="Continuar comprando"
-                                        icon="pi pi-shopping-bag"
-                                        outlined
-                                    />
-                                </Link>
-
+                        <Card className="text-center border-round-xl">
+                            <div className="flex flex-column align-items-center py-4 px-2">
+                                {/* Ícone de confirmação */}
+                                <div
+                                    className="border-circle flex align-items-center justify-content-center mb-3"
+                                    style={{
+                                        width: "85px",
+                                        height: "85px",
+                                        backgroundColor: "#F0E8F7",
+                                        color: "var(--app-primary)"
+                                    }}
+                                >
+                                    <i className="pi pi-check-circle text-5xl" />
+                                </div>
+                                {/* Mensagem de confirmação */}
+                                <h1
+                                    className="text-3xl font-semibold mt-2 mb-3"
+                                    style={{ color: "var(--app-primary)" }}
+                                >
+                                    Pedido realizado com sucesso!
+                                </h1>
+                                <p className="text-lg font-medium mt-0 mb-2">
+                                    Obrigada por comprar na Aura Hair!
+                                </p>
+                                <p className="text-600 text-sm line-height-3 m-0">
+                                    Você pode consultar os detalhes da sua compra
+                                    na área Meus pedidos.
+                                </p>
+                                {/* Valor da compra */}
+                                <div className="mt-4 mb-2">
+                                    <span className="text-600 text-sm">
+                                        Valor total da compra
+                                    </span>
+                                    <h2
+                                        className="text-3xl font-semibold mt-2 mb-0"
+                                        style={{ color: "var(--app-primary)" }}
+                                    >
+                                        {formatPrice(completedOrder.total)}
+                                    </h2>
+                                </div>
+                                {/* Ações */}
+                                <div className="flex justify-content-center flex-wrap gap-3 mt-4">
+                                    <Link to="/orders" className="no-underline">
+                                        <Button
+                                            label="Meus pedidos"
+                                            icon="pi pi-list"
+                                        />
+                                    </Link>
+                                    <Link to="/" className="no-underline">
+                                        <Button
+                                            label="Continuar comprando"
+                                            icon="pi pi-shopping-bag"
+                                            outlined
+                                        />
+                                    </Link>
+                                </div>
                             </div>
-
                         </Card>
-
                     ) : items.length === 0 ? (
-
-                        <Card className="text-center">
-
+                        <Card className="text-center border-round-xl">
                             <i className="pi pi-shopping-cart text-5xl text-400 mb-3" />
-
-                            <h2>Seu carrinho está vazio</h2>
-
+                            <h2 className="text-2xl font-semibold">Seu carrinho está vazio</h2>
                             <Link to="/">
                                 <Button label="Ver produtos" />
                             </Link>
-
                         </Card>
-
                     ) : (
-
                         <>
-
                             {/* Cabeçalho */}
                             <div className="flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
-
-                                <h1>Finalizar compra</h1>
-
+                                <div>
+                                    <h1 className="text-3xl font-semibold mt-2 mb-2">Finalizar compra</h1>
+                                    <p className="text-600 text-sm m-0">Confira os dados de entrega e pagamento do seu pedido.</p>
+                                </div>
                                 <Link to="/cart" className="no-underline">
                                     <Button
                                         label="Voltar ao carrinho"
@@ -282,92 +300,77 @@ export function CheckoutPage() {
                                         disabled={submitting}
                                     />
                                 </Link>
-
                             </div>
-
                             {loading ? (
-
                                 <div className="flex justify-content-center p-5">
                                     <ProgressSpinner />
                                 </div>
-
                             ) : (
-
                                 <div className="grid">
-
                                     <div className="col-12 lg:col-8">
-
                                         {/* Endereço de entrega */}
                                         <Card
-                                            title="Endereço de entrega"
-                                            className="mb-3"
+                                            title={<span className="text-xl font-semibold">Endereço de entrega</span>}
+                                            className="mb-3 border-round-xl"
                                         >
-
                                             {addresses.length === 0 && (
-
                                                 <p className="text-600">
                                                     Você ainda não possui endereços cadastrados.
                                                 </p>
-
                                             )}
 
                                             {addresses.map((address) => (
-
                                                 <div
                                                     key={address.id}
-                                                    className="border-1 surface-border border-round p-3 mb-3"
+                                                    className={`checkout-option p-3 mb-3 ${
+                                                        selectedAddress?.id === address.id
+                                                            ? "selected"
+                                                            : ""
+                                                    }`}
                                                 >
-
                                                     <div className="flex align-items-start gap-3">
+                                                        <div className="checkout-option-icon">
+                                                            <i className="pi pi-map-marker text-xl" />
+                                                        </div>
+                                                        <label
+                                                            htmlFor={`address-${address.id}`}
+                                                            className="flex-1 cursor-pointer"
+                                                            style={{
+                                                                minWidth: 0,
+                                                                overflowWrap: "anywhere"
+                                                            }}
+                                                        >
+                                                            <strong className="text-base font-semibold">
+                                                                {address.street}, {address.number}
+                                                            </strong>
+                                                            <div className="text-600 text-sm line-height-3 mt-2">
 
+                                                                {address.complement && (
+                                                                    <p className="my-1">
+                                                                        {address.complement}
+                                                                    </p>
+                                                                )}
+                                                                <p className="my-1">
+                                                                    {address.neighborhood}
+                                                                </p>
+                                                                <p className="my-1">
+                                                                    {address.city} - {address.state}
+                                                                </p>
+                                                                <p className="my-1">
+                                                                    CEP: {address.zipCode}
+                                                                </p>
+                                                            </div>
+                                                        </label>
                                                         <RadioButton
                                                             inputId={`address-${address.id}`}
                                                             name="address"
                                                             value={address.id}
-                                                            checked={
-                                                                selectedAddress?.id === address.id
-                                                            }
-                                                            disabled={
-                                                                loadingFreight || submitting
-                                                            }
-                                                            onChange={() =>
-                                                                selectAddress(address)
-                                                            }
+                                                            checked={selectedAddress?.id === address.id}
+                                                            disabled={loadingFreight || submitting}
+                                                            onChange={() => selectAddress(address)}
                                                         />
-
-                                                        <label
-                                                            htmlFor={`address-${address.id}`}
-                                                            className="flex-1 cursor-pointer"
-                                                        >
-
-                                                            <strong>
-                                                                {address.street}, {address.number}
-                                                            </strong>
-
-                                                            {address.complement && (
-                                                                <p className="text-600 my-2">
-                                                                    {address.complement}
-                                                                </p>
-                                                            )}
-
-                                                            <p className="text-600 my-2">
-                                                                {address.neighborhood}
-                                                            </p>
-
-                                                            <p className="text-600 my-2">
-                                                                {address.city} - {address.state}
-                                                            </p>
-
-                                                            <p className="text-600 my-2">
-                                                                CEP: {address.zipCode}
-                                                            </p>
-
-                                                        </label>
-
                                                     </div>
-
                                                 </div>
-
                                             ))}
 
                                             <Button
@@ -381,38 +384,39 @@ export function CheckoutPage() {
                                         </Card>
 
                                         {/* Método de pagamento */}
-                                        <Card title="Método de pagamento">
+                                        <Card title={<span className="text-xl font-semibold">Método de pagamento</span>} className="border-round-xl mb-3">
 
                                             <div className="flex flex-column gap-3">
-
                                                 {paymentMethods.map((method) => (
-
-                                                    <div
-                                                        key={method}
-                                                        className="flex align-items-center gap-3 border-1 surface-border border-round p-3"
-                                                    >
-
+                                                <div
+                                                    key={method}
+                                                    className={`checkout-option p-3 ${
+                                                        paymentMethod === method
+                                                            ? "selected"
+                                                            : ""
+                                                    }`}
+                                                >
+                                                    <div className="flex align-items-center gap-3">
+                                                        <div className="checkout-option-icon">
+                                                            <i className={`${paymentIcons[method]} text-xl`} />
+                                                        </div>
+                                                        <label
+                                                            htmlFor={method}
+                                                            className="flex-1 cursor-pointer font-medium"
+                                                        >
+                                                            {paymentLabels[method]}
+                                                        </label>
                                                         <RadioButton
                                                             inputId={method}
                                                             name="paymentMethod"
                                                             value={method}
                                                             checked={paymentMethod === method}
                                                             disabled={submitting}
-                                                            onChange={() =>
-                                                                setPaymentMethod(method)
-                                                            }
+                                                            onChange={() => setPaymentMethod(method)}
                                                         />
-
-                                                        <label
-                                                            htmlFor={method}
-                                                            className="cursor-pointer"
-                                                        >
-                                                            {paymentLabels[method]}
-                                                        </label>
-
                                                     </div>
-
-                                                ))}
+                                                </div>
+                                            ))}
 
                                             </div>
 
@@ -423,48 +427,56 @@ export function CheckoutPage() {
                                     {/* Resumo do pedido */}
                                     <div className="col-12 lg:col-4">
 
-                                        <Card title="Resumo do pedido">
+                                        <Card title={<span className="text-xl font-semibold">Resumo do pedido</span>} className="border-round-xl">
 
                                             {items.map((item) => (
-
                                                 <div
                                                     key={item.product.id}
-                                                    className="flex justify-content-between align-items-start gap-2 mb-3"
+                                                    className="checkout-summary-item flex align-items-start gap-2 pb-3 mb-3"
                                                 >
-
-                                                    <div>
-
-                                                        <strong>
+                                                    {item.product.imageUrl ? (
+                                                        <img
+                                                            src={item.product.imageUrl}
+                                                            alt={item.product.name}
+                                                            className="checkout-summary-image"
+                                                        />
+                                                    ) : (
+                                                        <div className="checkout-summary-image flex align-items-center justify-content-center">
+                                                            <i className="pi pi-image text-400" />
+                                                        </div>
+                                                    )}
+                                                    <div className="flex-1" style={{ minWidth: 0 }}>
+                                                        <span
+                                                            className="text-sm font-semibold line-height-3"
+                                                            style={{ overflowWrap: "anywhere" }}
+                                                        >
                                                             {item.product.name}
-                                                        </strong>
-
-                                                        <p className="text-600 text-sm mt-1 mb-0">
+                                                        </span>
+                                                        <p className="text-600 text-xs mt-2 mb-2">
                                                             Quantidade: {item.quantity}
                                                         </p>
-
+                                                        <div className="text-right">
+                                                            <strong
+                                                                className="text-sm"
+                                                                style={{ color: "var(--app-primary)" }}
+                                                            >
+                                                                {formatPrice(
+                                                                    Number(item.product.price) *
+                                                                    item.quantity
+                                                                )}
+                                                            </strong>
+                                                        </div>
                                                     </div>
-
-                                                    <span>
-                                                        {formatPrice(
-                                                            Number(item.product.price) *
-                                                            item.quantity
-                                                        )}
-                                                    </span>
-
                                                 </div>
-
                                             ))}
-
-                                            <Divider />
-
-                                            <div className="flex justify-content-between mb-3">
+                                            <div className="flex justify-content-between gap-2 mb-3">
                                                 <span>Subtotal</span>
                                                 <strong>
                                                     {formatPrice(cartSubtotal)}
                                                 </strong>
                                             </div>
 
-                                            <div className="flex justify-content-between">
+                                            <div className="flex justify-content-between gap-2">
 
                                                 <span>Frete</span>
 
@@ -483,6 +495,7 @@ export function CheckoutPage() {
                                                     <Message
                                                         severity="error"
                                                         text={freightError}
+                                                        className="w-full"
                                                     />
 
                                                     {selectedAddress && (
@@ -500,22 +513,25 @@ export function CheckoutPage() {
 
                                             <Divider />
 
-                                            <div className="flex justify-content-between font-bold text-xl">
-
-                                                <span>Total</span>
-
-                                                <span>
-                                                    {formatPrice(total)}
+                                            <div className="checkout-total p-3 flex justify-content-between align-items-center flex-wrap gap-2">
+                                                <span className="font-semibold">
+                                                    Total do pedido
                                                 </span>
-
+                                                <strong className="checkout-total-value text-xl">
+                                                    {formatPrice(total)}
+                                                </strong>
                                             </div>
 
                                             {!selectedAddress && (
-
-                                                <p className="text-600 text-sm">
-                                                    Selecione um endereço para calcular o frete.
-                                                </p>
-
+                                                <div className="flex align-items-start gap-2 mt-3">
+                                                    <i
+                                                        className="pi pi-info-circle mt-1"
+                                                        style={{ color: "var(--app-primary)" }}
+                                                    />
+                                                    <span className="text-600 text-sm line-height-3">
+                                                        Selecione um endereço para calcular o valor da entrega.
+                                                    </span>
+                                                </div>
                                             )}
 
                                             <Button

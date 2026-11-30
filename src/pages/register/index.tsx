@@ -87,15 +87,39 @@ export const RegisterPage = () => {
     };
 
     return (
-        <div className="flex justify-content-center align-items-center min-h-screen p-4 surface-ground">
+        <main className="flex flex-grow-1 justify-content-center align-items-center surface-ground p-3 md:p-5">
 
             <Toast ref={toast} />
 
             <Card
-                title="Criar minha conta"
-                className="w-full shadow-2"
-                style={{ maxWidth: "420px" }}
+                className="w-full shadow-2 border-round-xl"
+                style={{ maxWidth: "440px" }}
             >
+
+                {/* Identidade visual */}
+                <div className="text-center mb-4">
+
+                    <Link to="/" className="no-underline">
+                        <img
+                            src="/logoAura.png"
+                            alt="Aura Hair - Cosméticos Capilares"
+                            style={{
+                                width: "220px",
+                                maxWidth: "100%",
+                                height: "auto"
+                            }}
+                        />
+                    </Link>
+
+                    <h1 className="text-2xl font-semibold mt-3 mb-2">
+                        Criar minha conta
+                    </h1>
+
+                    <p className="text-600 text-sm line-height-3 m-0">
+                        Cadastre-se e aproveite os produtos da Aura Hair.
+                    </p>
+
+                </div>
 
                 <form
                     onSubmit={handleSubmit(onSubmit)}
@@ -105,7 +129,10 @@ export const RegisterPage = () => {
                     {/* Nome */}
                     <div>
 
-                        <label htmlFor="name" className="block mb-2">
+                        <label
+                            htmlFor="name"
+                            className="block font-medium text-sm mb-2"
+                        >
                             Nome completo
                         </label>
 
@@ -127,6 +154,7 @@ export const RegisterPage = () => {
                                 <InputText
                                     id="name"
                                     {...field}
+                                    autoComplete="name"
                                     placeholder="Seu nome"
                                     className={
                                         errors.name
@@ -138,7 +166,7 @@ export const RegisterPage = () => {
                         />
 
                         {errors.name && (
-                            <small className="p-error">
+                            <small className="p-error block mt-1">
                                 {errors.name.message}
                             </small>
                         )}
@@ -148,7 +176,10 @@ export const RegisterPage = () => {
                     {/* E-mail */}
                     <div>
 
-                        <label htmlFor="email" className="block mb-2">
+                        <label
+                            htmlFor="email"
+                            className="block font-medium text-sm mb-2"
+                        >
                             E-mail
                         </label>
 
@@ -167,7 +198,8 @@ export const RegisterPage = () => {
                                     id="email"
                                     {...field}
                                     type="email"
-                                    placeholder="seu@email.com"
+                                    autoComplete="email"
+                                    placeholder="Informe seu e-mail"
                                     className={
                                         errors.email
                                             ? "p-invalid w-full"
@@ -178,7 +210,7 @@ export const RegisterPage = () => {
                         />
 
                         {errors.email && (
-                            <small className="p-error">
+                            <small className="p-error block mt-1">
                                 {errors.email.message}
                             </small>
                         )}
@@ -188,7 +220,10 @@ export const RegisterPage = () => {
                     {/* Senha */}
                     <div>
 
-                        <label htmlFor="password" className="block mb-2">
+                        <label
+                            htmlFor="password"
+                            className="block font-medium text-sm mb-2"
+                        >
                             Senha
                         </label>
 
@@ -208,14 +243,16 @@ export const RegisterPage = () => {
                             }}
                             render={({ field }) => (
                                 <Password
-                                    id="password"
+                                    inputId="password"
                                     {...field}
                                     toggleMask
                                     feedback={false}
+                                    autoComplete="new-password"
+                                    placeholder="Crie sua senha"
                                     className={
                                         errors.password
-                                            ? "p-invalid w-full"
-                                            : "w-full"
+                                            ? "p-invalid password-full"
+                                            : "password-full"
                                     }
                                     inputClassName="w-full"
                                 />
@@ -228,7 +265,7 @@ export const RegisterPage = () => {
                             </small>
                         )}
 
-                        <small className="text-600 block mt-2">
+                        <small className="text-600 block mt-2 line-height-3">
                             Utilize pelo menos 6 caracteres, incluindo
                             letras maiúsculas, minúsculas e números.
                         </small>
@@ -246,24 +283,32 @@ export const RegisterPage = () => {
 
                 </form>
 
+                {/* Login */}
                 <div className="text-center mt-4">
 
-                    <small>
+                    <span className="text-600 text-sm">
                         Já tem uma conta?{" "}
+
                         <Link
                             to="/login"
                             state={{ from: redirectTo }}
-                            className="text-primary"
+                            className="font-semibold no-underline hover:underline"
+                            style={{ color: "var(--app-primary)" }}
                         >
                             Fazer login
                         </Link>
-                    </small>
+
+                    </span>
 
                 </div>
 
+                {/* Retorno à loja */}
                 <div className="text-center mt-4">
 
-                    <Link to="/" className="no-underline text-600">
+                    <Link
+                        to="/"
+                        className="no-underline text-600 text-sm"
+                    >
                         <i className="pi pi-arrow-left mr-2" />
                         Voltar à loja
                     </Link>
@@ -272,6 +317,6 @@ export const RegisterPage = () => {
 
             </Card>
 
-        </div>
+        </main>
     );
 };

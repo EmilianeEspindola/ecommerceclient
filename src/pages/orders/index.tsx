@@ -93,17 +93,20 @@ export function OrdersPage() {
 
             <Toast ref={toast} />
 
-            <main className="surface-ground min-h-screen p-4">
+            <main className="surface-ground p-3 md:p-4">
 
                 <div
                     className="mx-auto"
-                    style={{ maxWidth: "1100px" }}
+                    style={{ maxWidth: "1200px" }}
                 >
 
                     {/* Cabeçalho */}
                     <div className="flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
 
-                        <h1>Meus pedidos</h1>
+                        <div>
+                            <h1 className="text-3xl font-semibold mt-2 mb-2">Meus pedidos</h1>
+                            <p className="text-600 text-sm m-0">Acompanhe o histórico das suas compras.</p>
+                        </div>
 
                         <Link to="/" className="no-underline">
                             <Button
@@ -123,11 +126,11 @@ export function OrdersPage() {
 
                     ) : loadError ? (
 
-                        <Card className="text-center">
+                        <Card className="text-center border-round-xl">
 
                             <i className="pi pi-exclamation-circle text-5xl text-400 mb-3" />
 
-                            <h2>Não foi possível carregar os pedidos</h2>
+                            <h2 className="text-xl font-semibold">Não foi possível carregar os pedidos</h2>
 
                             <Button
                                 label="Tentar novamente"
@@ -139,11 +142,11 @@ export function OrdersPage() {
 
                     ) : orders.length === 0 ? (
 
-                        <Card className="text-center">
+                        <Card className="text-center border-round-xl">
 
                             <i className="pi pi-shopping-bag text-5xl text-400 mb-3" />
 
-                            <h2>Você ainda não possui pedidos</h2>
+                            <h2 className="text-xl font-semibold">Você ainda não possui pedidos</h2>
 
                             <p className="text-600">
                                 Seus pedidos aparecerão aqui após a finalização de uma compra.
@@ -204,13 +207,14 @@ export function OrdersPage() {
                                     >
 
                                         {/* Produtos do pedido */}
-                                        <h3>Produtos</h3>
+                                        <h3 className="text-lg font-semibold">Produtos</h3>
 
                                         <DataTable
                                             value={order.items}
                                             stripedRows
                                             size="small"
                                             emptyMessage="Nenhum produto encontrado."
+                                            scrollable
                                             tableStyle={{ minWidth: "450px" }}
                                         >
 
@@ -247,7 +251,7 @@ export function OrdersPage() {
                                             {/* Endereço de entrega */}
                                             <div className="col-12 md:col-6">
 
-                                                <h3 className="flex align-items-center gap-2">
+                                                <h3 className="flex align-items-center gap-2 text-lg font-semibold">
 
                                                     <i className="pi pi-map-marker text-primary" />
 
@@ -280,7 +284,7 @@ export function OrdersPage() {
                                                 </p>
 
                                                 {/* Método de pagamento */}
-                                                <h3 className="flex align-items-center gap-2 mt-4">
+                                                <h3 className="flex align-items-center gap-2 mt-4 text-lg font-semibold">
 
                                                     <i className="pi pi-credit-card text-primary" />
 
@@ -297,13 +301,13 @@ export function OrdersPage() {
                                             {/* Valores do pedido */}
                                             <div className="col-12 md:col-6">
 
-                                                <div className="surface-ground border-round p-3">
+                                                <div className="surface-ground border-round-xl p-3">
 
-                                                    <h3 className="mt-0">
+                                                    <h3 className="text-lg font-semibold mt-0">
                                                         Resumo do pedido
                                                     </h3>
 
-                                                    <div className="flex justify-content-between mb-3">
+                                                    <div className="flex justify-content-between gap-2 mb-3">
 
                                                         <span>Subtotal</span>
 
@@ -313,7 +317,7 @@ export function OrdersPage() {
 
                                                     </div>
 
-                                                    <div className="flex justify-content-between mb-3">
+                                                    <div className="flex justify-content-between gap-2 mb-3">
 
                                                         <span>Frete</span>
 
@@ -325,7 +329,7 @@ export function OrdersPage() {
 
                                                     <Divider />
 
-                                                    <div className="flex justify-content-between font-bold text-xl">
+                                                    <div className="flex justify-content-between flex-wrap gap-2 font-bold text-xl">
 
                                                         <span>Total</span>
 

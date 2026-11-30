@@ -117,3 +117,106 @@ a {
     color: #70548F;
     background-color: #F0E8F7;
 }
+
+/* Padroniza a largura dos campos de senha */
+.password-full {
+    display: flex !important;
+    width: 100% !important;
+}
+
+.password-full .p-icon-field {
+    width: 100% !important;
+    flex: 1;
+    min-width: 0;
+}
+
+.password-full .p-inputtext {
+    width: 100% !important;
+    min-width: 0;
+}
+
+/* Botões de texto */
+.p-button.p-button-text {
+    color: var(--app-primary);
+}
+
+.p-button.p-button-text:hover {
+    color: var(--app-primary-hover);
+    background-color: #F0E8F7;
+}
+
+/* Botão de excluir endereço */
+.address-remove-button.p-button.p-button-outlined {
+    color: var(--app-primary);
+    background-color: #F0E8F7;
+    border-color: #F0E8F7;
+}
+
+.address-remove-button.p-button.p-button-outlined:hover {
+    color: var(--app-primary-hover);
+    background-color: #E9DDF5;
+    border-color: #E9DDF5;
+}
+
+/* Opções de endereço e pagamento do checkout */
+.checkout-option {
+    border: 1px solid var(--app-border);
+    border-radius: 8px;
+    background-color: var(--app-surface);
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+.checkout-option:hover {
+    border-color: #C9B5DD;
+    background-color: #FBF8FE;
+}
+
+.checkout-option.selected {
+    border-color: var(--app-primary);
+    background-color: #F5EFFB;
+}
+
+/* Ícones das opções do checkout */
+.checkout-option-icon {
+    color: var(--app-primary);
+    background-color: #F0E8F7;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+/* RadioButton */
+.p-radiobutton .p-radiobutton-box.p-highlight,
+.p-radiobutton.p-highlight .p-radiobutton-box {
+    border-color: var(--app-primary);
+    background-color: var(--app-primary);
+}
+
+/* Produtos do resumo do pedido */
+.checkout-summary-item {
+    border-bottom: 1px solid var(--app-border);
+}
+
+.checkout-summary-image {
+    width: 55px;
+    height: 70px;
+    object-fit: contain;
+    background-color: #FFFFFF;
+    border-radius: 6px;
+    flex-shrink: 0;
+}
+
+/* Valor total do pedido */
+.checkout-total {
+    background-color: #F0E8F7;
+    color: var(--app-text);
+    border-radius: 8px;
+}
+
+.checkout-total-value {
+    color: var(--app-primary);
+}

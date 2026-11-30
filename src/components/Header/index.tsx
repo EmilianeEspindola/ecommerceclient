@@ -45,28 +45,24 @@ export function Header() {
 
     return (
         <header className="surface-card shadow-1">
-
-            <div className="flex align-items-center justify-content-between flex-wrap gap-3 p-3">
-
-                {/* Identidade da loja */}
+            <div className="flex align-items-center justify-content-between flex-wrap gap-3 px-4 py-2">
+                {/* Logo da loja */}
                 <Link
                     to="/"
-                    className="flex flex-column no-underline"
+                    className="flex align-items-center no-underline"
                 >
-                    <span className="text-3xl font-semibold text-primary">
-                        Aura Hair
-                    </span>
-
-                    <span className="text-xs text-600">
-                        COSMÉTICOS CAPILARES
-                    </span>
+                    <img
+                        src="/logoAura.png"
+                        alt="Aura Hair - Cosméticos Capilares"
+                        style={{
+                            width: "210px",
+                            height: "auto"
+                        }}
+                    />
                 </Link>
-
                 <div className="flex align-items-center gap-2">
-
                     {/* Autenticação do usuário */}
                     {isAuthenticated && user ? (
-
                         <>
                             <Menu
                                 model={menuItems}
@@ -74,19 +70,22 @@ export function Header() {
                                 ref={menu}
                                 id="user-menu"
                             />
-
                             <Button
-                                label={`Olá, ${user.name.split(" ")[0]}`}
-                                icon="pi pi-user"
                                 outlined
                                 onClick={(e) => menu.current?.toggle(e)}
                                 aria-controls="user-menu"
                                 aria-haspopup="true"
-                            />
+                                className="flex align-items-center gap-2"
+                            >
+                                <i className="pi pi-user" />
+
+                                <span className="font-medium">
+                                    Olá, {user.name.split(" ")[0]}
+                                </span>
+                                <i className="pi pi-angle-down text-sm" />
+                            </Button>
                         </>
-
                     ) : (
-
                         <Link to="/login" className="no-underline">
                             <Button
                                 label="Entrar"

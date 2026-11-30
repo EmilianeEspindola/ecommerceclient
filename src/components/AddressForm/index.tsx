@@ -132,11 +132,11 @@ export function AddressForm({
                 {/* CEP */}
                 <div>
 
-                    <label htmlFor="zipCode" className="block mb-2">
+                    <label htmlFor="zipCode" className="block font-medium text-sm mb-2">
                         CEP
                     </label>
 
-                    <div className="flex gap-2">
+                    <div className="flex flex-column sm:flex-row gap-2">
 
                         <Controller
                             name="zipCode"
@@ -174,6 +174,7 @@ export function AddressForm({
                             label="Buscar"
                             icon="pi pi-search"
                             outlined
+                            className="flex-shrink-0 px-3"
                             loading={loadingCep}
                             disabled={loadingCep || isSubmitting}
                             onClick={searchCep}
@@ -182,7 +183,7 @@ export function AddressForm({
                     </div>
 
                     {errors.zipCode && (
-                        <small className="p-error">
+                        <small className="p-error block mt-1">
                             {errors.zipCode.message}
                         </small>
                     )}
@@ -192,7 +193,7 @@ export function AddressForm({
                 {/* Logradouro */}
                 <div>
 
-                    <label htmlFor="street" className="block mb-2">
+                    <label htmlFor="street" className="block font-medium text-sm mb-2">
                         Logradouro
                     </label>
 
@@ -217,7 +218,7 @@ export function AddressForm({
                     />
 
                     {errors.street && (
-                        <small className="p-error">
+                        <small className="p-error block mt-1">
                             {errors.street.message}
                         </small>
                     )}
@@ -229,7 +230,7 @@ export function AddressForm({
                     {/* Número */}
                     <div className="col-12 sm:col-4">
 
-                        <label htmlFor="number" className="block mb-2">
+                        <label htmlFor="number" className="block font-medium text-sm mb-2">
                             Número
                         </label>
 
@@ -254,7 +255,7 @@ export function AddressForm({
                         />
 
                         {errors.number && (
-                            <small className="p-error">
+                            <small className="p-error block mt-1">
                                 {errors.number.message}
                             </small>
                         )}
@@ -264,7 +265,7 @@ export function AddressForm({
                     {/* Complemento */}
                     <div className="col-12 sm:col-8">
 
-                        <label htmlFor="complement" className="block mb-2">
+                        <label htmlFor="complement" className="block font-medium text-sm mb-2">
                             Complemento
                         </label>
 
@@ -289,7 +290,7 @@ export function AddressForm({
                 {/* Bairro */}
                 <div>
 
-                    <label htmlFor="neighborhood" className="block mb-2">
+                    <label htmlFor="neighborhood" className="block font-medium text-sm mb-2">
                         Bairro
                     </label>
 
@@ -314,7 +315,7 @@ export function AddressForm({
                     />
 
                     {errors.neighborhood && (
-                        <small className="p-error">
+                        <small className="p-error block mt-1">
                             {errors.neighborhood.message}
                         </small>
                     )}
@@ -326,7 +327,7 @@ export function AddressForm({
                     {/* Cidade */}
                     <div className="col-12 sm:col-8">
 
-                        <label htmlFor="city" className="block mb-2">
+                        <label htmlFor="city" className="block font-medium text-sm mb-2">
                             Cidade
                         </label>
 
@@ -351,7 +352,7 @@ export function AddressForm({
                         />
 
                         {errors.city && (
-                            <small className="p-error">
+                            <small className="p-error block mt-1">
                                 {errors.city.message}
                             </small>
                         )}
@@ -361,7 +362,7 @@ export function AddressForm({
                     {/* Estado */}
                     <div className="col-12 sm:col-4">
 
-                        <label htmlFor="state" className="block mb-2">
+                        <label htmlFor="state" className="block font-medium text-sm mb-2">
                             Estado
                         </label>
 
@@ -397,7 +398,7 @@ export function AddressForm({
                         />
 
                         {errors.state && (
-                            <small className="p-error">
+                            <small className="p-error block mt-1">
                                 {errors.state.message}
                             </small>
                         )}
@@ -407,7 +408,7 @@ export function AddressForm({
                 </div>
 
                 {/* Botões do formulário */}
-                <div className="flex justify-content-end gap-2 mt-3">
+                <div className="flex flex-column sm:flex-row justify-content-end gap-2 mt-3">
 
                     <Button
                         type="button"

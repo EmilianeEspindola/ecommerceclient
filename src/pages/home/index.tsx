@@ -1,10 +1,11 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { InputText } from "primereact/inputtext";
 import { Button } from "primereact/button";
 import { ProgressSpinner } from "primereact/progressspinner";
 import { Paginator } from "primereact/paginator";
 import { IconField } from "primereact/iconfield";
 import { InputIcon } from "primereact/inputicon";
+import { Toast } from "primereact/toast";
 
 import type { IProduct, ICategory } from "@/commons/types";
 import ProductService from "@/services/product-service";
@@ -29,6 +30,8 @@ export function HomePage() {
     const [first, setFirst] = useState(0);
     const [rows, setRows] = useState(8);
     const [totalRecords, setTotalRecords] = useState(0);
+
+    const toast = useRef<Toast>(null);
 
     // Carrega as categorias
     useEffect(() => {
@@ -114,22 +117,34 @@ export function HomePage() {
         setFirst(0);
     };
 
+    // Exibe a confirmação de inclusão no carrinho
+    const showCartNotification = (product: IProduct) => {
+
+        toast.current?.show({
+            severity: "success",
+            summary: "Produto adicionado",
+            detail: `${product.name} foi adicionado ao carrinho.`,
+            life: 3000
+        });
+    };
+
     return (
         <>
             <Header />
+            <Toast ref={toast} position="top-right" />
 
-            <main className="surface-ground min-h-screen p-4">
+            <main className="surface-ground p-3 md:p-4">
 
                 <div className="mx-auto" style={{ maxWidth: "1200px" }}>
 
                     {/* Apresentação da loja */}
-                    <section className="surface-card border-round-xl p-5 mb-5 mt-4 text-center">
+                    <section className="border-round-xl px-4 py-4 mb-4 text-center">
 
                         <span className="text-primary text-sm font-medium">
                             BEM-VINDO À AURA HAIR
                         </span>
 
-                        <h1 className="text-4xl font-semibold mt-3 mb-3">
+                        <h1 className="text-3xl font-semibold mt-2 mb-2">
                             Cuidado em cada fio!
                         </h1>
 
@@ -189,6 +204,7 @@ export function HomePage() {
                                     value={search}
                                     onChange={(e) => handleSearchChange(e.target.value)}
                                     placeholder="Buscar produtos ou marcas..."
+                                    style={{ width: "280px", maxWidth: "100%" }}
                                 />
 
                             </IconField>
@@ -228,10 +244,13 @@ export function HomePage() {
 
                                         <div
                                             key={product.id}
-                                            className="col-12 sm:col-6 lg:col-4 xl:col-3"
+                                            className="col-12 sm:col-6 lg:col-4 xl:col-3 flex flex-column"
                                         >
 
-                                            <ProductCard product={product} />
+                                            <ProductCard
+                                                product={product}
+                                                onAddToCart={showCartNotification}
+                                            />
 
                                         </div>
 
@@ -255,7 +274,8 @@ export function HomePage() {
                                     setFirst(e.rows !== rows ? 0 : e.first);
                                     setRows(e.rows);
                                 }}
-                                template="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown CurrentPageReport"
+                                template="PrevPageLink PageLinks NextPageLink RowsPerPageDropdown CurrentPageReport"
+                                pageLinkSize={3}
                                 currentPageReportTemplate="{first} a {last} de {totalRecords}"
                                 className="mt-4 border-round"
                             />

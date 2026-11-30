@@ -52,6 +52,7 @@ export function CartPage() {
         setLoadingFreight(true);
 
         try {
+
             const value = await FreightService.calculate(zipCode);
             setFreight(value);
 
@@ -70,7 +71,9 @@ export function CartPage() {
             }
 
         } finally {
+
             setLoadingFreight(false);
+
         }
     };
 
@@ -78,12 +81,24 @@ export function CartPage() {
         <>
             <Header />
 
-            <main className="surface-ground min-h-screen p-4">
+            <main className="surface-ground p-3 md:p-4">
 
-                <div className="mx-auto" style={{ maxWidth: "1100px" }}>
+                <div className="mx-auto" style={{ maxWidth: "1200px" }}>
 
+                    {/* Título da página */}
                     <div className="flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
-                        <h1>Meu carrinho</h1>
+
+                        <div>
+
+                            <h1 className="text-3xl font-semibold mt-2 mb-2">
+                                Meu carrinho
+                            </h1>
+
+                            <p className="text-600 text-sm m-0">
+                                Confira os produtos selecionados para sua compra.
+                            </p>
+
+                        </div>
 
                         <Link to="/" className="no-underline">
                             <Button
@@ -92,22 +107,35 @@ export function CartPage() {
                                 outlined
                             />
                         </Link>
+
                     </div>
 
                     {items.length === 0 ? (
 
-                        <Card className="text-center">
-                            <i className="pi pi-shopping-cart text-5xl text-400 mb-3"></i>
+                        <Card className="text-center border-round-xl">
 
-                            <h2>Seu carrinho está vazio</h2>
+                            <div className="py-5">
 
-                            <p className="text-600">
-                                Adicione produtos para começar suas compras.
-                            </p>
+                                <i className="pi pi-shopping-cart text-5xl text-primary mb-3"></i>
 
-                            <Link to="/">
-                                <Button label="Ver produtos" />
-                            </Link>
+                                <h2 className="text-2xl font-semibold">
+                                    Seu carrinho está vazio
+                                </h2>
+
+                                <p className="text-600">
+                                    Explore nosso catálogo e encontre seus produtos favoritos.
+                                </p>
+
+                                <Link to="/" className="no-underline">
+                                    <Button
+                                        label="Ver produtos"
+                                        icon="pi pi-shopping-bag"
+                                        className="mt-2"
+                                    />
+                                </Link>
+
+                            </div>
+
                         </Card>
 
                     ) : (
@@ -121,44 +149,69 @@ export function CartPage() {
 
                                     <Card
                                         key={item.product.id}
-                                        className="mb-3"
+                                        className="mb-3 border-round-xl"
                                     >
 
-                                        <div className="flex flex-column sm:flex-row gap-4 align-items-center">
+                                        <div className="flex flex-column sm:flex-row gap-3 align-items-center">
 
                                             <div
-                                                className="surface-100 border-round flex align-items-center justify-content-center"
+                                                className="bg-white border-round flex align-items-center justify-content-center p-2"
                                                 style={{
-                                                    width: "120px",
-                                                    height: "120px",
+                                                    width: "140px",
+                                                    height: "140px",
                                                     flexShrink: 0
                                                 }}
                                             >
-                                                {item.product.imageUrl && (
+
+                                                {item.product.imageUrl ? (
+
                                                     <img
                                                         src={item.product.imageUrl}
                                                         alt={item.product.name}
                                                         style={{
-                                                            maxWidth: "100%",
-                                                            maxHeight: "100%",
+                                                            width: "100%",
+                                                            height: "100%",
                                                             objectFit: "contain"
                                                         }}
                                                         onError={(e) => {
-                                                            e.currentTarget.onerror = null;
-                                                            e.currentTarget.src = "/placeholder.png";
+                                                            e.currentTarget.style.visibility = "hidden";
                                                         }}
                                                     />
+
+                                                ) : (
+
+                                                    <i className="pi pi-image text-4xl text-400" />
+
                                                 )}
+
                                             </div>
 
-                                            <div className="flex-1 w-full">
+                                            <div
+                                                className="flex-1 w-full"
+                                                style={{ minWidth: 0 }}
+                                            >
 
-                                                <h3 className="mt-0">
-                                                    {item.product.name}
-                                                </h3>
+                                                <Link
+                                                    to={`/product/${item.product.id}`}
+                                                    className="no-underline text-color"
+                                                >
 
-                                                <p className="text-600">
+                                                    <h3 className="text-lg font-semibold line-height-3 mt-0 mb-2">
+
+                                                        {item.product.name}
+
+                                                    </h3>
+
+                                                </Link>
+
+                                                <span className="text-500 text-sm">
+                                                    {item.product.category.name}
+                                                </span>
+
+                                                <p className="text-600 text-sm mt-2 mb-3">
+
                                                     {formatPrice(Number(item.product.price))} por unidade
+
                                                 </p>
 
                                                 <div className="flex align-items-center flex-wrap gap-3">
@@ -167,7 +220,10 @@ export function CartPage() {
                                                         value={item.quantity}
                                                         onValueChange={(e) => {
                                                             if (e.value !== null && e.value !== undefined) {
-                                                                updateQuantity(item.product.id, e.value);
+                                                                updateQuantity(
+                                                                    item.product.id,
+                                                                    Math.min(999, Math.max(1, Math.trunc(e.value)))
+                                                                );
                                                             }
                                                         }}
                                                         showButtons
@@ -176,6 +232,7 @@ export function CartPage() {
                                                         max={999}
                                                         decrementButtonIcon="pi pi-minus"
                                                         incrementButtonIcon="pi pi-plus"
+                                                        useGrouping={false}
                                                         inputStyle={{
                                                             width: "55px",
                                                             textAlign: "center"
@@ -194,8 +251,10 @@ export function CartPage() {
 
                                                 </div>
 
-                                                <p className="font-bold text-xl mt-3 mb-0">
+                                                <p className="font-bold text-xl text-primary mt-3 mb-0">
+
                                                     {formatPrice(Number(item.product.price) * item.quantity)}
+
                                                 </p>
 
                                             </div>
@@ -209,7 +268,7 @@ export function CartPage() {
                                 <Button
                                     label="Esvaziar carrinho"
                                     icon="pi pi-trash"
-                                    severity="danger"
+                                    className="cart-remove-button"
                                     outlined
                                     disabled={loadingFreight}
                                     onClick={() => {
@@ -223,12 +282,25 @@ export function CartPage() {
                             {/* Resumo */}
                             <div className="col-12 lg:col-4">
 
-                                <Card title="Resumo do pedido">
+                                <Card className="border-round-xl">
+
+                                    <h2 className="text-xl font-semibold mt-0 mb-4">
+
+                                        Resumo do pedido
+
+                                    </h2>
 
                                     {/* Subtotal dos produtos */}
-                                    <div className="flex justify-content-between">
-                                        <span>Subtotal</span>
-                                        <strong>{formatPrice(cartSubtotal)}</strong>
+                                    <div className="flex justify-content-between gap-2">
+
+                                        <span className="text-600">
+                                            Subtotal
+                                        </span>
+
+                                        <strong>
+                                            {formatPrice(cartSubtotal)}
+                                        </strong>
+
                                     </div>
 
                                     <Divider />
@@ -243,7 +315,7 @@ export function CartPage() {
                                             Calcular frete
                                         </label>
 
-                                        <div className="flex gap-2">
+                                        <div className="flex flex-column sm:flex-row gap-2">
 
                                             <InputMask
                                                 id="zipCode"
@@ -253,6 +325,7 @@ export function CartPage() {
                                                 disabled={loadingFreight}
                                                 onChange={(e) => {
                                                     setZipCode(e.value ?? "");
+                                                    setFreight(null);
                                                     setFreightError("");
                                                 }}
                                                 className="w-full"
@@ -262,6 +335,7 @@ export function CartPage() {
                                             <Button
                                                 label="Calcular"
                                                 outlined
+                                                className="flex-shrink-0 px-3"
                                                 loading={loadingFreight}
                                                 disabled={loadingFreight}
                                                 onClick={calculateFreight}
@@ -270,19 +344,23 @@ export function CartPage() {
                                         </div>
 
                                         {freightError && (
+
                                             <Message
                                                 severity="error"
                                                 text={freightError}
                                                 className="w-full"
                                             />
+
                                         )}
 
                                     </div>
 
                                     {/* Valor do frete */}
-                                    <div className="flex justify-content-between mt-4">
+                                    <div className="flex justify-content-between gap-2 mt-4">
 
-                                        <span>Frete</span>
+                                        <span className="text-600">
+                                            Frete
+                                        </span>
 
                                         <strong>
                                             {freight !== null
@@ -295,23 +373,36 @@ export function CartPage() {
                                     <Divider />
 
                                     {/* Valor total da compra */}
-                                    <div className="flex justify-content-between text-xl font-bold">
-                                        <span>Total</span>
-                                        <span>{formatPrice(cartTotal)}</span>
+                                    <div className="surface-ground border-round-lg p-3 flex justify-content-between align-items-center gap-2">
+
+                                        <span className="font-semibold">
+                                            Total
+                                        </span>
+
+                                        <strong className="text-xl text-primary">
+                                            {formatPrice(cartTotal)}
+                                        </strong>
+
                                     </div>
 
                                     {freight === null && (
+
                                         <p className="text-600 text-sm">
+
                                             Informe seu CEP para calcular o valor da entrega.
+
                                         </p>
+
                                     )}
 
                                     <Link to="/checkout" className="no-underline">
+
                                         <Button
                                             label="Finalizar compra"
                                             icon="pi pi-check"
                                             className="w-full mt-3"
                                         />
+
                                     </Link>
 
                                 </Card>

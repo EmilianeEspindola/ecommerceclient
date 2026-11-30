@@ -97,11 +97,11 @@ export function ProductPage() {
 
             <Toast ref={toast} />
 
-            <main className="surface-ground min-h-screen p-4">
+            <main className="surface-ground p-3 md:p-4">
 
                 <div
                     className="mx-auto"
-                    style={{ maxWidth: "1100px" }}
+                    style={{ maxWidth: "1200px" }}
                 >
 
                     {/* Retorno ao catálogo */}
@@ -112,6 +112,7 @@ export function ProductPage() {
                             icon="pi pi-arrow-left"
                             text
                             className="mb-3"
+                            style={{ color: "#8064A2" }}
                         />
 
                     </Link>
@@ -126,17 +127,19 @@ export function ProductPage() {
 
                     ) : loadError || !product ? (
 
-                        <Card className="text-center">
+                        <Card className="text-center border-round-xl">
 
                             <i className="pi pi-exclamation-circle text-5xl text-400 mb-3" />
 
-                            <h2>Produto indisponível</h2>
+                            <h2 className="text-xl font-semibold">
+                                Produto indisponível
+                            </h2>
 
                             <p className="text-600">
                                 Não foi possível localizar ou carregar o produto solicitado.
                             </p>
 
-                            <Link to="/">
+                            <Link to="/" className="no-underline">
 
                                 <Button label="Ver produtos" />
 
@@ -146,51 +149,57 @@ export function ProductPage() {
 
                     ) : (
 
-                        <Card>
+                        <Card className="border-round-xl">
 
-                            <div className="grid">
+                            <div className="grid align-items-center">
 
                                 {/* Imagem do produto */}
                                 <div className="col-12 md:col-6">
 
-                                    <img
-                                        src={product.imageUrl}
-                                        alt={product.name}
-                                        className="w-full border-round"
-                                        style={{
-                                            height: "400px",
-                                            objectFit: "contain"
-                                        }}
-                                    />
+                                    <div className="bg-white border-round-xl flex align-items-center justify-content-center p-3">
+
+                                        <img
+                                            src={product.imageUrl}
+                                            alt={product.name}
+                                            className="w-full"
+                                            style={{
+                                                height: "clamp(250px, 40vw, 450px)",
+                                                objectFit: "contain"
+                                            }}
+                                        />
+
+                                    </div>
 
                                 </div>
 
                                 {/* Informações do produto */}
-                                <div className="col-12 md:col-6 p-4">
+                                <div className="col-12 md:col-6 p-3 md:p-5">
 
-                                    <span className="text-primary font-medium">
+                                    <span className="text-primary text-sm font-medium">
 
                                         {product.category.name}
 
                                     </span>
 
-                                    <h1 className="mt-2 mb-3">
+                                    <h1 className="text-2xl md:text-3xl font-semibold line-height-3 mt-2 mb-3">
 
                                         {product.name}
 
                                     </h1>
 
-                                    <h2 className="text-primary text-4xl">
+                                    <p className="text-primary text-3xl font-bold mt-3 mb-3">
 
                                         {formatPrice(product.price)}
 
-                                    </h2>
+                                    </p>
 
                                     <Divider />
 
-                                    <h3>Descrição</h3>
+                                    <h2 className="text-lg font-semibold">
+                                        Sobre o produto
+                                    </h2>
 
-                                    <p className="text-700 line-height-3">
+                                    <p className="text-600 line-height-3">
 
                                         {product.description}
 
@@ -199,7 +208,7 @@ export function ProductPage() {
                                     <Divider />
 
                                     {/* Quantidade */}
-                                    <div className="flex flex-column gap-2 mb-4">
+                                    <div className="flex flex-column align-items-start gap-2 mb-4">
 
                                         <label
                                             htmlFor="quantity"
@@ -222,9 +231,12 @@ export function ProductPage() {
                                             useGrouping={false}
                                             onValueChange={(e) =>
                                                 setQuantity(
-                                                    Math.max(
-                                                        1,
-                                                        Math.trunc(e.value ?? 1)
+                                                    Math.min(
+                                                        999,
+                                                        Math.max(
+                                                            1,
+                                                            Math.trunc(e.value ?? 1)
+                                                        )
                                                     )
                                                 )
                                             }
@@ -237,7 +249,7 @@ export function ProductPage() {
                                     </div>
 
                                     {/* Subtotal */}
-                                    <div className="flex justify-content-between align-items-center mb-4">
+                                    <div className="surface-ground border-round-lg p-3 flex justify-content-between align-items-center gap-2 mb-4">
 
                                         <span className="text-600">
 
@@ -245,7 +257,7 @@ export function ProductPage() {
 
                                         </span>
 
-                                        <strong className="text-xl">
+                                        <strong className="text-xl text-primary">
 
                                             {formatPrice(
                                                 product.price * quantity
@@ -256,7 +268,7 @@ export function ProductPage() {
                                     </div>
 
                                     {/* Ações */}
-                                    <div className="flex flex-column gap-3">
+                                    <div className="flex flex-column gap-2">
 
                                         <Button
                                             label="Adicionar ao carrinho"
