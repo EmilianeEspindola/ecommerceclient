@@ -44,9 +44,7 @@ export function AddressForm({
 
     // Consulta os dados do endereço pelo CEP
     const searchCep = async () => {
-
         const zipCode = getValues("zipCode");
-
         if (!zipCode || !/^\d{5}-\d{3}$/.test(zipCode)) {
 
             toast.current?.show({
@@ -55,39 +53,28 @@ export function AddressForm({
                 detail: "Informe um CEP válido.",
                 life: 3000
             });
-
             return;
         }
-
         setLoadingCep(true);
-
         try {
-
             const response = await CepService.findByZipCode(zipCode);
-
             // Preenche automaticamente os campos do formulário
             setValue("street", response.logradouro ?? "", {
                 shouldValidate: true
             });
-
             setValue("neighborhood", response.bairro ?? "", {
                 shouldValidate: true
             });
-
             setValue("city", response.localidade ?? "", {
                 shouldValidate: true
             });
-
             setValue("state", response.uf ?? "", {
                 shouldValidate: true
             });
-
         } catch (error: unknown) {
-
             const status = axios.isAxiosError(error)
                 ? error.response?.status
                 : undefined;
-
             toast.current?.show({
                 severity: "error",
                 summary: "Erro",
@@ -96,21 +83,15 @@ export function AddressForm({
                     : "Não foi possível consultar o CEP.",
                 life: 3000
             });
-
         } finally {
             setLoadingCep(false);
         }
     };
-
     // Envia os dados preenchidos para serem salvos
     const onSubmit = async (data: IAddress) => {
-
         try {
-
             await onSave(data);
-
         } catch {
-
             toast.current?.show({
                 severity: "error",
                 summary: "Erro",
@@ -119,25 +100,19 @@ export function AddressForm({
             });
         }
     };
-
     return (
         <>
             <Toast ref={toast} />
-
             <form
                 onSubmit={handleSubmit(onSubmit)}
                 className="flex flex-column gap-3"
             >
-
                 {/* CEP */}
                 <div>
-
                     <label htmlFor="zipCode" className="block font-medium text-sm mb-2">
                         CEP
                     </label>
-
                     <div className="flex flex-column sm:flex-row gap-2">
-
                         <Controller
                             name="zipCode"
                             control={control}
@@ -168,7 +143,6 @@ export function AddressForm({
                                 />
                             )}
                         />
-
                         <Button
                             type="button"
                             label="Buscar"
@@ -179,24 +153,18 @@ export function AddressForm({
                             disabled={loadingCep || isSubmitting}
                             onClick={searchCep}
                         />
-
                     </div>
-
                     {errors.zipCode && (
                         <small className="p-error block mt-1">
                             {errors.zipCode.message}
                         </small>
                     )}
-
                 </div>
-
                 {/* Logradouro */}
                 <div>
-
                     <label htmlFor="street" className="block font-medium text-sm mb-2">
                         Logradouro
                     </label>
-
                     <Controller
                         name="street"
                         control={control}
@@ -216,24 +184,18 @@ export function AddressForm({
                             />
                         )}
                     />
-
                     {errors.street && (
                         <small className="p-error block mt-1">
                             {errors.street.message}
                         </small>
                     )}
-
                 </div>
-
                 <div className="grid">
-
                     {/* Número */}
                     <div className="col-12 sm:col-4">
-
                         <label htmlFor="number" className="block font-medium text-sm mb-2">
                             Número
                         </label>
-
                         <Controller
                             name="number"
                             control={control}
@@ -253,22 +215,17 @@ export function AddressForm({
                                 />
                             )}
                         />
-
                         {errors.number && (
                             <small className="p-error block mt-1">
                                 {errors.number.message}
                             </small>
                         )}
-
                     </div>
-
                     {/* Complemento */}
                     <div className="col-12 sm:col-8">
-
                         <label htmlFor="complement" className="block font-medium text-sm mb-2">
                             Complemento
                         </label>
-
                         <Controller
                             name="complement"
                             control={control}
@@ -282,18 +239,13 @@ export function AddressForm({
                                 />
                             )}
                         />
-
                     </div>
-
                 </div>
-
                 {/* Bairro */}
                 <div>
-
                     <label htmlFor="neighborhood" className="block font-medium text-sm mb-2">
                         Bairro
                     </label>
-
                     <Controller
                         name="neighborhood"
                         control={control}
@@ -313,24 +265,18 @@ export function AddressForm({
                             />
                         )}
                     />
-
                     {errors.neighborhood && (
                         <small className="p-error block mt-1">
                             {errors.neighborhood.message}
                         </small>
                     )}
-
                 </div>
-
                 <div className="grid">
-
                     {/* Cidade */}
                     <div className="col-12 sm:col-8">
-
                         <label htmlFor="city" className="block font-medium text-sm mb-2">
                             Cidade
                         </label>
-
                         <Controller
                             name="city"
                             control={control}
@@ -350,22 +296,17 @@ export function AddressForm({
                                 />
                             )}
                         />
-
                         {errors.city && (
                             <small className="p-error block mt-1">
                                 {errors.city.message}
                             </small>
                         )}
-
                     </div>
-
                     {/* Estado */}
                     <div className="col-12 sm:col-4">
-
                         <label htmlFor="state" className="block font-medium text-sm mb-2">
                             Estado
                         </label>
-
                         <Controller
                             name="state"
                             control={control}
@@ -396,20 +337,15 @@ export function AddressForm({
                                 />
                             )}
                         />
-
                         {errors.state && (
                             <small className="p-error block mt-1">
                                 {errors.state.message}
                             </small>
                         )}
-
                     </div>
-
                 </div>
-
                 {/* Botões do formulário */}
                 <div className="flex flex-column sm:flex-row justify-content-end gap-2 mt-3">
-
                     <Button
                         type="button"
                         label="Cancelar"
@@ -417,7 +353,6 @@ export function AddressForm({
                         disabled={isSubmitting || loadingCep}
                         onClick={onCancel}
                     />
-
                     <Button
                         type="submit"
                         label="Salvar endereço"
@@ -425,9 +360,7 @@ export function AddressForm({
                         loading={isSubmitting}
                         disabled={isSubmitting || loadingCep}
                     />
-
                 </div>
-
             </form>
         </>
     );

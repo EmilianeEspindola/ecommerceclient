@@ -10,9 +10,9 @@ import { Message } from "primereact/message";
 import { Header } from "@/components/Header";
 import { useCart } from "@/context/CartContext";
 import FreightService from "@/services/freight-service";
+import axios from "axios";
 
 export function CartPage() {
-
     const {
         items,
         removeFromCart,
@@ -39,7 +39,6 @@ export function CartPage() {
 
     // Consulta o valor do frete no servidor
     const calculateFreight = async () => {
-
         setFreightError("");
         setFreight(null);
 
@@ -48,19 +47,16 @@ export function CartPage() {
             setFreightError("Informe um CEP válido.");
             return;
         }
-
         setLoadingFreight(true);
 
         try {
-
             const value = await FreightService.calculate(zipCode);
             setFreight(value);
-
         } catch (error: unknown) {
 
-            const status = (
-                error as { response?: { status?: number } }
-            )?.response?.status;
+            const status = axios.isAxiosError(error)
+                ? error.response?.status
+                : undefined;
 
             if (status === 400) {
                 setFreightError("CEP inválido.");
@@ -71,35 +67,25 @@ export function CartPage() {
             }
 
         } finally {
-
             setLoadingFreight(false);
-
         }
     };
 
     return (
         <>
             <Header />
-
             <main className="surface-ground p-3 md:p-4">
-
                 <div className="mx-auto" style={{ maxWidth: "1200px" }}>
-
                     {/* Título da página */}
                     <div className="flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
-
                         <div>
-
                             <h1 className="text-3xl font-semibold mt-2 mb-2">
                                 Meu carrinho
                             </h1>
-
                             <p className="text-600 text-sm m-0">
                                 Confira os produtos selecionados para sua compra.
                             </p>
-
                         </div>
-
                         <Link to="/" className="no-underline">
                             <Button
                                 label="Continuar comprando"
@@ -107,25 +93,17 @@ export function CartPage() {
                                 outlined
                             />
                         </Link>
-
                     </div>
-
                     {items.length === 0 ? (
-
                         <Card className="text-center border-round-xl">
-
                             <div className="py-5">
-
                                 <i className="pi pi-shopping-cart text-5xl text-primary mb-3"></i>
-
                                 <h2 className="text-2xl font-semibold">
                                     Seu carrinho está vazio
                                 </h2>
-
                                 <p className="text-600">
                                     Explore nosso catálogo e encontre seus produtos favoritos.
                                 </p>
-
                                 <Link to="/" className="no-underline">
                                     <Button
                                         label="Ver produtos"
@@ -133,27 +111,18 @@ export function CartPage() {
                                         className="mt-2"
                                     />
                                 </Link>
-
                             </div>
-
                         </Card>
-
                     ) : (
-
                         <div className="grid">
-
                             {/* Produtos do carrinho */}
                             <div className="col-12 lg:col-8">
-
                                 {items.map((item) => (
-
                                     <Card
                                         key={item.product.id}
                                         className="mb-3 border-round-xl"
                                     >
-
                                         <div className="flex flex-column sm:flex-row gap-3 align-items-center">
-
                                             <div
                                                 className="bg-white border-round flex align-items-center justify-content-center p-2"
                                                 style={{
@@ -162,9 +131,7 @@ export function CartPage() {
                                                     flexShrink: 0
                                                 }}
                                             >
-
                                                 {item.product.imageUrl ? (
-
                                                     <img
                                                         src={item.product.imageUrl}
                                                         alt={item.product.name}
@@ -177,45 +144,29 @@ export function CartPage() {
                                                             e.currentTarget.style.visibility = "hidden";
                                                         }}
                                                     />
-
                                                 ) : (
-
                                                     <i className="pi pi-image text-4xl text-400" />
-
                                                 )}
-
                                             </div>
-
                                             <div
                                                 className="flex-1 w-full"
                                                 style={{ minWidth: 0 }}
                                             >
-
                                                 <Link
                                                     to={`/product/${item.product.id}`}
                                                     className="no-underline text-color"
                                                 >
-
                                                     <h3 className="text-lg font-semibold line-height-3 mt-0 mb-2">
-
                                                         {item.product.name}
-
                                                     </h3>
-
                                                 </Link>
-
                                                 <span className="text-500 text-sm">
                                                     {item.product.category.name}
                                                 </span>
-
                                                 <p className="text-600 text-sm mt-2 mb-3">
-
                                                     {formatPrice(Number(item.product.price))} por unidade
-
                                                 </p>
-
                                                 <div className="flex align-items-center flex-wrap gap-3">
-
                                                     <InputNumber
                                                         value={item.quantity}
                                                         onValueChange={(e) => {
@@ -238,7 +189,6 @@ export function CartPage() {
                                                             textAlign: "center"
                                                         }}
                                                     />
-
                                                     <Button
                                                         icon="pi pi-trash"
                                                         className="cart-remove-button"
@@ -248,23 +198,14 @@ export function CartPage() {
                                                         disabled={loadingFreight}
                                                         onClick={() => removeFromCart(item.product.id)}
                                                     />
-
                                                 </div>
-
                                                 <p className="font-bold text-xl text-primary mt-3 mb-0">
-
                                                     {formatPrice(Number(item.product.price) * item.quantity)}
-
                                                 </p>
-
                                             </div>
-
                                         </div>
-
                                     </Card>
-
                                 ))}
-
                                 <Button
                                     label="Esvaziar carrinho"
                                     icon="pi pi-trash"
@@ -276,47 +217,32 @@ export function CartPage() {
                                         setFreightError("");
                                     }}
                                 />
-
                             </div>
-
                             {/* Resumo */}
                             <div className="col-12 lg:col-4">
-
                                 <Card className="border-round-xl">
-
                                     <h2 className="text-xl font-semibold mt-0 mb-4">
-
                                         Resumo do pedido
-
                                     </h2>
-
                                     {/* Subtotal dos produtos */}
                                     <div className="flex justify-content-between gap-2">
-
                                         <span className="text-600">
                                             Subtotal
                                         </span>
-
                                         <strong>
                                             {formatPrice(cartSubtotal)}
                                         </strong>
-
                                     </div>
-
                                     <Divider />
-
                                     {/* Cálculo do frete */}
                                     <div className="flex flex-column gap-2">
-
                                         <label
                                             htmlFor="zipCode"
                                             className="font-medium"
                                         >
                                             Calcular frete
                                         </label>
-
                                         <div className="flex flex-column sm:flex-row gap-2">
-
                                             <InputMask
                                                 id="zipCode"
                                                 mask="99999-999"
@@ -325,13 +251,11 @@ export function CartPage() {
                                                 disabled={loadingFreight}
                                                 onChange={(e) => {
                                                     setZipCode(e.value ?? "");
-                                                    setFreight(null);
                                                     setFreightError("");
                                                 }}
                                                 className="w-full"
                                                 style={{ minWidth: 0 }}
                                             />
-
                                             <Button
                                                 label="Calcular"
                                                 outlined
@@ -340,81 +264,53 @@ export function CartPage() {
                                                 disabled={loadingFreight}
                                                 onClick={calculateFreight}
                                             />
-
                                         </div>
-
                                         {freightError && (
-
                                             <Message
                                                 severity="error"
                                                 text={freightError}
                                                 className="w-full"
                                             />
-
                                         )}
-
                                     </div>
-
                                     {/* Valor do frete */}
                                     <div className="flex justify-content-between gap-2 mt-4">
-
                                         <span className="text-600">
                                             Frete
                                         </span>
-
                                         <strong>
                                             {freight !== null
                                                 ? formatPrice(freight)
                                                 : "A calcular"}
                                         </strong>
-
                                     </div>
-
                                     <Divider />
-
                                     {/* Valor total da compra */}
                                     <div className="surface-ground border-round-lg p-3 flex justify-content-between align-items-center gap-2">
-
                                         <span className="font-semibold">
                                             Total
                                         </span>
-
                                         <strong className="text-xl text-primary">
                                             {formatPrice(cartTotal)}
                                         </strong>
-
                                     </div>
-
                                     {freight === null && (
-
                                         <p className="text-600 text-sm">
-
                                             Informe seu CEP para calcular o valor da entrega.
-
                                         </p>
-
                                     )}
-
                                     <Link to="/checkout" className="no-underline">
-
                                         <Button
                                             label="Finalizar compra"
                                             icon="pi pi-check"
                                             className="w-full mt-3"
                                         />
-
                                     </Link>
-
                                 </Card>
-
                             </div>
-
                         </div>
-
                     )}
-
                 </div>
-
             </main>
         </>
     );

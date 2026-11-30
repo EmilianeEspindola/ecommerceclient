@@ -1,9 +1,4 @@
-import type {
-    IOrderRequest,
-    IOrderResponse,
-    PaymentMethod
-} from "@/commons/types";
-
+import type { IOrderRequest, IOrderResponse, PaymentMethod } from "@/commons/types";
 import { api } from "@/lib/axios";
 
 // Finaliza um novo pedido
@@ -14,7 +9,6 @@ const save = async (
         "/orders",
         order
     );
-
     return response.data;
 };
 
@@ -31,7 +25,6 @@ const findById = async (
     const response = await api.get<IOrderResponse>(
         `/orders/${id}`
     );
-
     return response.data;
 };
 
@@ -40,7 +33,6 @@ const findPaymentMethods = async (): Promise<PaymentMethod[]> => {
     const response = await api.get<PaymentMethod[]>(
         "/orders/payment-methods"
     );
-
     return response.data;
 };
 

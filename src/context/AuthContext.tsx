@@ -41,11 +41,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const [user, setUser] = useState<AuthenticatedUser | null>(() => {
         try {
             const savedUser = localStorage.getItem(USER_KEY);
-
             return savedUser
                 ? JSON.parse(savedUser) as AuthenticatedUser
                 : null;
-
         } catch {
             return null;
         }
@@ -53,45 +51,33 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     // Realiza a autenticação do usuário
     const login = async (credentials: IUserLogin) => {
-
         const response = await AuthService.login(credentials);
-
         if (response.success && response.data) {
-
             const { token, user } = response.data;
-
             // Armazena os dados da autenticação
             localStorage.setItem(TOKEN_KEY, token);
             localStorage.setItem(USER_KEY, JSON.stringify(user));
-
             // Atualiza os estados do contexto
             setToken(token);
             setUser(user);
         }
-
         return response;
     };
 
     // Encerra a autenticação do usuário
     const logout = useCallback(() => {
-
         localStorage.removeItem(TOKEN_KEY);
         localStorage.removeItem(USER_KEY);
-
         setToken(null);
         setUser(null);
-
     }, []);
 
     // Encerra a sessão quando o servidor retorna erro de autenticação
     useEffect(() => {
-
         window.addEventListener("unauthorized", logout);
-
         return () => {
             window.removeEventListener("unauthorized", logout);
         };
-
     }, [logout]);
 
     // Verifica se existem usuário e token armazenados
@@ -113,14 +99,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 }
 
 export function useAuth() {
-
     const context = useContext(AuthContext);
-
     if (!context) {
         throw new Error(
             "useAuth deve ser utilizado dentro de AuthProvider"
         );
     }
-
     return context;
 }

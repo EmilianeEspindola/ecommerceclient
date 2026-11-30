@@ -15,44 +15,22 @@ export function AppRoutes() {
 
     return (
         <Routes>
-
             {/* Rotas públicas */}
             <Route path="/" element={<HomePage />} />
             <Route path="/login" element={<LoginPage />} />
             <Route path="/register" element={<RegisterPage />} />
             <Route path="/cart" element={<CartPage />} />
-
-            <Route
-                path="/product/:id"
-                element={<ProductPage />}
-            />
+            <Route path="/product/:id" element={<ProductPage />} />
 
             {/* Rotas protegidas */}
             <Route element={<RequireAuth />}>
-
-                <Route
-                    path="/addresses"
-                    element={<AddressPage />}
-                />
-
-                <Route
-                    path="/checkout"
-                    element={<CheckoutPage />}
-                />
-
-                <Route
-                    path="/orders"
-                    element={<OrdersPage />}
-                />
-
+                <Route path="/addresses" element={<AddressPage />} />
+                <Route path="/checkout" element={<CheckoutPage />} />
+                <Route path="/orders" element={<OrdersPage />} />
             </Route>
 
             {/* Redirecionamento para a página inicial */}
-            <Route
-                path="*"
-                element={<Navigate to="/" replace />}
-            />
-
+            <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
     );
 }

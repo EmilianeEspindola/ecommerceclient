@@ -15,18 +15,14 @@ import axios from "axios";
 const signup = async (
     user: IUserRegister
 ): Promise<IResponse> => {
-
     try {
         const response = await api.post("/users", user);
-
         return {
             status: response.status,
             success: true,
             message: "Usuário cadastrado com sucesso"
         };
-
     } catch (error: unknown) {
-
         return {
             status: axios.isAxiosError(error)
                 ? error.response?.status
@@ -45,22 +41,18 @@ const signup = async (
 const login = async (
     user: IUserLogin
 ): Promise<IResponse<AuthenticationResponse>> => {
-
     try {
         const response = await api.post<AuthenticationResponse>(
             "/login",
             user
         );
-
         return {
             status: response.status,
             success: true,
             message: "Login bem-sucedido",
             data: response.data
         };
-
     } catch (error: unknown) {
-
         return {
             status: axios.isAxiosError(error)
                 ? error.response?.status

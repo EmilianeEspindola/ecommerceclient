@@ -68,6 +68,9 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
     // Adiciona um produto ou aumenta sua quantidade
     const addToCart = (product: IProduct, quantity: number = 1) => {
+        if (!Number.isInteger(quantity) || quantity < 1) {
+            return;
+        }
         setItems((currentItems) => {
             const existingItem = currentItems.find(
                 (item) => item.product.id === product.id
@@ -106,7 +109,6 @@ export function CartProvider({ children }: { children: ReactNode }) {
         if (!Number.isInteger(quantity) || quantity < 1) {
             return;
         }
-
         setItems((currentItems) =>
             currentItems.map((item) =>
                 item.product.id === productId
@@ -167,6 +169,5 @@ export function useCart() {
     if (!context) {
         throw new Error("useCart deve ser utilizado dentro de CartProvider");
     }
-
     return context;
 }

@@ -47,7 +47,7 @@ export function Footer() {
                 <div
                     className="mt-4 pt-3 text-center text-600 text-sm footer-divider"
                 >
-                    © 2026 Aura Hair • Cosméticos capilares
+                    © {new Date().getFullYear()} Aura Hair • Cosméticos capilares
                 </div>
             </div>
         </footer>

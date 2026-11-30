@@ -8,7 +8,6 @@ import { Divider } from "primereact/divider";
 import { Toast } from "primereact/toast";
 import { ProgressSpinner } from "primereact/progressspinner";
 import { Message } from "primereact/message";
-
 import { Header } from "@/components/Header";
 import { AddressForm } from "@/components/AddressForm";
 import { useCart } from "@/context/CartContext";
@@ -25,13 +24,11 @@ import FreightService from "@/services/freight-service";
 import OrderService from "@/services/order-service";
 
 export function CheckoutPage() {
-
     const {
         items,
         cartSubtotal,
         clearCart
     } = useCart();
-
     const toast = useRef<Toast>(null);
 
     const [addresses, setAddresses] = useState<IAddress[]>([]);
@@ -62,57 +59,41 @@ export function CheckoutPage() {
 
     // Carrega os endereços e métodos de pagamento
     const loadData = async () => {
-
         setLoading(true);
-
         try {
-
             const [addressData, paymentData] = await Promise.all([
                 AddressService.findAll(),
                 OrderService.findPaymentMethods()
             ]);
-
             setAddresses(addressData);
             setPaymentMethods(paymentData);
-
         } catch {
-
             toast.current?.show({
                 severity: "error",
                 summary: "Erro",
                 detail: "Não foi possível carregar os dados da compra.",
                 life: 3000
             });
-
         } finally {
             setLoading(false);
         }
     };
-
     useEffect(() => {
         loadData();
     }, []);
-
     // Seleciona o endereço e consulta o frete
     const selectAddress = async (address: IAddress) => {
-
         setSelectedAddress(address);
         setFreight(null);
         setFreightError("");
         setLoadingFreight(true);
-
         try {
-
             const value = await FreightService.calculate(address.zipCode);
-
             setFreight(value);
-
         } catch {
-
             setFreightError(
                 "Não foi possível calcular o frete para este endereço."
             );
-
         } finally {
             setLoadingFreight(false);
         }
@@ -120,23 +101,18 @@ export function CheckoutPage() {
 
     // Cadastra um novo endereço durante a compra
     const saveAddress = async (address: IAddress) => {
-
         const savedAddress = await AddressService.save(address);
-
         setAddresses((currentAddresses) => [
             ...currentAddresses,
             savedAddress
         ]);
-
         setDialogVisible(false);
-
         toast.current?.show({
             severity: "success",
             summary: "Sucesso",
             detail: "Endereço cadastrado com sucesso.",
             life: 3000
         });
-
         await selectAddress(savedAddress);
     };
 
@@ -159,7 +135,6 @@ export function CheckoutPage() {
 
     // Finaliza o pedido
     const finishOrder = async () => {
-
         if (
             submitting ||
             loadingFreight ||
@@ -170,11 +145,8 @@ export function CheckoutPage() {
         ) {
             return;
         }
-
         setSubmitting(true);
-
         try {
-
             // Monta os dados que serão enviados ao servidor
             const order: IOrderRequest = {
                 addressId: selectedAddress.id,
@@ -184,7 +156,6 @@ export function CheckoutPage() {
                     quantity: item.quantity
                 }))
             };
-
             const savedOrder = await OrderService.save(order);
 
             // Armazena o pedido confirmado
@@ -192,16 +163,13 @@ export function CheckoutPage() {
 
             // Esvazia o carrinho somente após salvar o pedido
             clearCart();
-
         } catch {
-
             toast.current?.show({
                 severity: "error",
                 summary: "Erro",
                 detail: "Não foi possível finalizar a compra.",
                 life: 3000
             });
-
         } finally {
             setSubmitting(false);
         }
@@ -318,7 +286,6 @@ export function CheckoutPage() {
                                                     Você ainda não possui endereços cadastrados.
                                                 </p>
                                             )}
-
                                             {addresses.map((address) => (
                                                 <div
                                                     key={address.id}
@@ -344,7 +311,6 @@ export function CheckoutPage() {
                                                                 {address.street}, {address.number}
                                                             </strong>
                                                             <div className="text-600 text-sm line-height-3 mt-2">
-
                                                                 {address.complement && (
                                                                     <p className="my-1">
                                                                         {address.complement}
@@ -372,7 +338,6 @@ export function CheckoutPage() {
                                                     </div>
                                                 </div>
                                             ))}
-
                                             <Button
                                                 label="Novo endereço"
                                                 icon="pi pi-plus"
@@ -380,12 +345,9 @@ export function CheckoutPage() {
                                                 disabled={loadingFreight || submitting}
                                                 onClick={() => setDialogVisible(true)}
                                             />
-
                                         </Card>
-
                                         {/* Método de pagamento */}
                                         <Card title={<span className="text-xl font-semibold">Método de pagamento</span>} className="border-round-xl mb-3">
-
                                             <div className="flex flex-column gap-3">
                                                 {paymentMethods.map((method) => (
                                                 <div
@@ -417,18 +379,12 @@ export function CheckoutPage() {
                                                     </div>
                                                 </div>
                                             ))}
-
                                             </div>
-
                                         </Card>
-
                                     </div>
-
                                     {/* Resumo do pedido */}
                                     <div className="col-12 lg:col-4">
-
                                         <Card title={<span className="text-xl font-semibold">Resumo do pedido</span>} className="border-round-xl">
-
                                             {items.map((item) => (
                                                 <div
                                                     key={item.product.id}
@@ -475,11 +431,8 @@ export function CheckoutPage() {
                                                     {formatPrice(cartSubtotal)}
                                                 </strong>
                                             </div>
-
                                             <div className="flex justify-content-between gap-2">
-
                                                 <span>Frete</span>
-
                                                 <strong>
                                                     {loadingFreight
                                                         ? "Calculando..."
@@ -487,9 +440,7 @@ export function CheckoutPage() {
                                                             ? formatPrice(freight)
                                                             : "A calcular"}
                                                 </strong>
-
                                             </div>
-
                                             {freightError && (
                                                 <div className="mt-3">
                                                     <Message
@@ -497,7 +448,6 @@ export function CheckoutPage() {
                                                         text={freightError}
                                                         className="w-full"
                                                     />
-
                                                     {selectedAddress && (
                                                         <Button
                                                             label="Tentar novamente"
@@ -510,9 +460,7 @@ export function CheckoutPage() {
                                                     )}
                                                 </div>
                                             )}
-
                                             <Divider />
-
                                             <div className="checkout-total p-3 flex justify-content-between align-items-center flex-wrap gap-2">
                                                 <span className="font-semibold">
                                                     Total do pedido
@@ -521,7 +469,6 @@ export function CheckoutPage() {
                                                     {formatPrice(total)}
                                                 </strong>
                                             </div>
-
                                             {!selectedAddress && (
                                                 <div className="flex align-items-start gap-2 mt-3">
                                                     <i
@@ -533,7 +480,6 @@ export function CheckoutPage() {
                                                     </span>
                                                 </div>
                                             )}
-
                                             <Button
                                                 label="Confirmar pedido"
                                                 icon="pi pi-check"
@@ -548,23 +494,14 @@ export function CheckoutPage() {
                                                 }
                                                 onClick={finishOrder}
                                             />
-
                                         </Card>
-
                                     </div>
-
                                 </div>
-
                             )}
-
                         </>
-
                     )}
-
                 </div>
-
             </main>
-
             {/* Cadastro de endereço durante a compra */}
             <Dialog
                 header="Novo endereço"
@@ -575,18 +512,13 @@ export function CheckoutPage() {
                 modal
                 draggable={false}
             >
-
                 {dialogVisible && (
-
                     <AddressForm
                         onSave={saveAddress}
                         onCancel={() => setDialogVisible(false)}
                     />
-
                 )}
-
             </Dialog>
-
         </>
     );
 }

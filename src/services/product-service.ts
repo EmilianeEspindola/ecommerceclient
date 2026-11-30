@@ -35,7 +35,6 @@ const findPage = async (
             }
         }
     );
-
     return response.data;
 };
 

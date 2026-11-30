@@ -11,7 +11,6 @@ import type { IUserRegister } from "@/commons/types";
 import AuthService from "@/services/auth-service";
 
 export const RegisterPage = () => {
-
     const {
         control,
         handleSubmit,
@@ -37,34 +36,20 @@ export const RegisterPage = () => {
         (
             from === "/checkout" ||
             from === "/addresses" ||
-            from === "/orders" ||
-            /^\/orders\/\d+$/.test(from)
+            from === "/orders"
         )
             ? from
             : "/";
 
     const onSubmit = async (data: IUserRegister) => {
-
         try {
-
             const response = await signup(data);
-
             if (response.success) {
-
-                toast.current?.show({
-                    severity: "success",
-                    summary: "Sucesso",
-                    detail: "Usuário cadastrado com sucesso.",
-                    life: 3000
-                });
-
                 navigate("/login", {
                     state: { from: redirectTo },
                     replace: true
                 });
-
             } else {
-
                 toast.current?.show({
                     severity: "error",
                     summary: "Erro",
@@ -74,9 +59,7 @@ export const RegisterPage = () => {
                     life: 3000
                 });
             }
-
         } catch {
-
             toast.current?.show({
                 severity: "error",
                 summary: "Erro",
@@ -88,17 +71,13 @@ export const RegisterPage = () => {
 
     return (
         <main className="flex flex-grow-1 justify-content-center align-items-center surface-ground p-3 md:p-5">
-
             <Toast ref={toast} />
-
             <Card
                 className="w-full shadow-2 border-round-xl"
                 style={{ maxWidth: "440px" }}
             >
-
                 {/* Identidade visual */}
                 <div className="text-center mb-4">
-
                     <Link to="/" className="no-underline">
                         <img
                             src="/logoAura.png"
@@ -110,32 +89,25 @@ export const RegisterPage = () => {
                             }}
                         />
                     </Link>
-
                     <h1 className="text-2xl font-semibold mt-3 mb-2">
                         Criar minha conta
                     </h1>
-
                     <p className="text-600 text-sm line-height-3 m-0">
                         Cadastre-se e aproveite os produtos da Aura Hair.
                     </p>
-
                 </div>
-
                 <form
                     onSubmit={handleSubmit(onSubmit)}
                     className="flex flex-column gap-3"
                 >
-
                     {/* Nome */}
                     <div>
-
                         <label
                             htmlFor="name"
                             className="block font-medium text-sm mb-2"
                         >
                             Nome completo
                         </label>
-
                         <Controller
                             name="name"
                             control={control}
@@ -164,25 +136,20 @@ export const RegisterPage = () => {
                                 />
                             )}
                         />
-
                         {errors.name && (
                             <small className="p-error block mt-1">
                                 {errors.name.message}
                             </small>
                         )}
-
                     </div>
-
                     {/* E-mail */}
                     <div>
-
                         <label
                             htmlFor="email"
                             className="block font-medium text-sm mb-2"
                         >
                             E-mail
                         </label>
-
                         <Controller
                             name="email"
                             control={control}
@@ -208,25 +175,20 @@ export const RegisterPage = () => {
                                 />
                             )}
                         />
-
                         {errors.email && (
                             <small className="p-error block mt-1">
                                 {errors.email.message}
                             </small>
                         )}
-
                     </div>
-
                     {/* Senha */}
                     <div>
-
                         <label
                             htmlFor="password"
                             className="block font-medium text-sm mb-2"
                         >
                             Senha
                         </label>
-
                         <Controller
                             name="password"
                             control={control}
@@ -258,20 +220,16 @@ export const RegisterPage = () => {
                                 />
                             )}
                         />
-
                         {errors.password && (
                             <small className="p-error block mt-1">
                                 {errors.password.message}
                             </small>
                         )}
-
                         <small className="text-600 block mt-2 line-height-3">
                             Utilize pelo menos 6 caracteres, incluindo
                             letras maiúsculas, minúsculas e números.
                         </small>
-
                     </div>
-
                     <Button
                         type="submit"
                         label="Criar conta"
@@ -280,15 +238,11 @@ export const RegisterPage = () => {
                         loading={isSubmitting}
                         disabled={isSubmitting}
                     />
-
                 </form>
-
                 {/* Login */}
                 <div className="text-center mt-4">
-
                     <span className="text-600 text-sm">
                         Já tem uma conta?{" "}
-
                         <Link
                             to="/login"
                             state={{ from: redirectTo }}
@@ -297,14 +251,10 @@ export const RegisterPage = () => {
                         >
                             Fazer login
                         </Link>
-
                     </span>
-
                 </div>
-
                 {/* Retorno à loja */}
                 <div className="text-center mt-4">
-
                     <Link
                         to="/"
                         className="no-underline text-600 text-sm"
@@ -312,11 +262,8 @@ export const RegisterPage = () => {
                         <i className="pi pi-arrow-left mr-2" />
                         Voltar à loja
                     </Link>
-
                 </div>
-
             </Card>
-
         </main>
     );
 };

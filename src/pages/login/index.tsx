@@ -11,7 +11,6 @@ import type { IUserLogin } from "@/commons/types";
 import { useAuth } from "@/context/AuthContext";
 
 export const LoginPage = () => {
-
     const {
         control,
         handleSubmit,
@@ -36,31 +35,17 @@ export const LoginPage = () => {
         (
             from === "/checkout" ||
             from === "/addresses" ||
-            from === "/orders" ||
-            /^\/orders\/\d+$/.test(from)
+            from === "/orders"
         )
             ? from
             : "/";
 
     const onSubmit = async (userLogin: IUserLogin) => {
-
         try {
-
             const response = await login(userLogin);
-
             if (response.success && response.data) {
-
-                toast.current?.show({
-                    severity: "success",
-                    summary: "Sucesso",
-                    detail: "Login efetuado com sucesso.",
-                    life: 3000
-                });
-
                 navigate(redirectTo, { replace: true });
-
             } else {
-
                 toast.current?.show({
                     severity: "error",
                     summary: "Erro",
@@ -68,9 +53,7 @@ export const LoginPage = () => {
                     life: 3000
                 });
             }
-
         } catch {
-
             toast.current?.show({
                 severity: "error",
                 summary: "Erro",
@@ -79,20 +62,15 @@ export const LoginPage = () => {
             });
         }
     };
-
     return (
         <main className="flex flex-grow-1 justify-content-center align-items-center surface-ground p-3 md:p-5">
-
             <Toast ref={toast} />
-
             <Card
                 className="w-full shadow-2 border-round-xl"
                 style={{ maxWidth: "440px" }}
             >
-
                 {/* Identidade visual */}
                 <div className="text-center mb-4">
-
                     <Link to="/" className="no-underline">
                         <img
                             src="/logoAura.png"
@@ -104,32 +82,25 @@ export const LoginPage = () => {
                             }}
                         />
                     </Link>
-
                     <h1 className="text-2xl font-semibold mt-3 mb-2">
                         Entrar na minha conta
                     </h1>
-
                     <p className="text-600 text-sm line-height-3 m-0">
                         Acesse sua conta para continuar suas compras.
                     </p>
-
                 </div>
-
                 <form
                     onSubmit={handleSubmit(onSubmit)}
                     className="flex flex-column gap-3"
                 >
-
                     {/* E-mail */}
                     <div>
-
                         <label
                             htmlFor="email"
                             className="block font-medium text-sm mb-2"
                         >
                             E-mail
                         </label>
-
                         <Controller
                             name="email"
                             control={control}
@@ -155,25 +126,20 @@ export const LoginPage = () => {
                                 />
                             )}
                         />
-
                         {errors.email && (
                             <small className="p-error block mt-1">
                                 {errors.email.message}
                             </small>
                         )}
-
                     </div>
-
                     {/* Senha */}
                     <div>
-
                         <label
                             htmlFor="password"
                             className="block font-medium text-sm mb-2"
                         >
                             Senha
                         </label>
-
                         <Controller
                             name="password"
                             control={control}
@@ -196,15 +162,12 @@ export const LoginPage = () => {
                                 />
                             )}
                         />
-
                         {errors.password && (
                             <small className="p-error block mt-1">
                                 {errors.password.message}
                             </small>
                         )}
-
                     </div>
-
                     <Button
                         type="submit"
                         label="Entrar"
@@ -213,15 +176,11 @@ export const LoginPage = () => {
                         loading={isSubmitting}
                         disabled={isSubmitting}
                     />
-
                 </form>
-
                 {/* Cadastro */}
                 <div className="text-center mt-4">
-
                     <span className="text-600 text-sm">
                         Ainda não tem uma conta?{" "}
-
                         <Link
                             to="/register"
                             state={{ from: redirectTo }}
@@ -230,14 +189,10 @@ export const LoginPage = () => {
                         >
                             Criar conta
                         </Link>
-
                     </span>
-
                 </div>
-
                 {/* Retorno à loja */}
                 <div className="text-center mt-4">
-
                     <Link
                         to="/"
                         className="no-underline text-sm"
@@ -246,11 +201,8 @@ export const LoginPage = () => {
                         <i className="pi pi-arrow-left mr-2" />
                         Voltar à loja
                     </Link>
-
                 </div>
-
             </Card>
-
         </main>
     );
 };

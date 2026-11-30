@@ -42,10 +42,9 @@ export function Header() {
             command: handleLogout
         }
     ];
-
     return (
         <header className="surface-card shadow-1">
-            <div className="flex align-items-center justify-content-between flex-wrap gap-3 px-4 py-2">
+            <div className="flex flex-column md:flex-row align-items-center justify-content-between gap-2 md:gap-3 px-3 md:px-4 py-2">
                 {/* Logo da loja */}
                 <Link
                     to="/"
@@ -75,32 +74,33 @@ export function Header() {
                                 onClick={(e) => menu.current?.toggle(e)}
                                 aria-controls="user-menu"
                                 aria-haspopup="true"
-                                className="flex align-items-center gap-2"
+                                className="header-action-button flex align-items-center justify-content-center gap-2"
                             >
                                 <i className="pi pi-user" />
-
-                                <span className="font-medium">
+                                <span className="hidden md:inline font-medium">
                                     Olá, {user.name.split(" ")[0]}
+                                </span>
+                                <span className="inline md:hidden font-medium">
+                                    Minha conta
                                 </span>
                                 <i className="pi pi-angle-down text-sm" />
                             </Button>
                         </>
                     ) : (
                         <Link to="/login" className="no-underline">
-                            <Button
+                            <Button className="header-action-button"
                                 label="Entrar"
                                 icon="pi pi-user"
                                 outlined
                             />
                         </Link>
-
                     )}
-
                     {/* Carrinho de compras */}
                     <Link to="/cart" className="no-underline">
                         <Button
                             icon="pi pi-shopping-cart"
                             label="Carrinho"
+                            className="header-action-button"
                             badge={
                                 cartCount > 0
                                     ? String(cartCount)
@@ -108,11 +108,8 @@ export function Header() {
                             }
                         />
                     </Link>
-
                 </div>
-
             </div>
-
         </header>
     );
 }
